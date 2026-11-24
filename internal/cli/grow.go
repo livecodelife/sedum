@@ -123,6 +123,10 @@ Nothing is created that a provenance record did not authorize.`,
 	f.BoolVarP(&cfg.Verbose, "verbose", "v", false, "Mirror the run log to stdout.")
 	f.BoolVar(&cfg.FullCatalog, "full-catalog", false,
 		"Show the model every exposed action, including ones no authorized path can reach. Ignored with --execute.")
+	f.BoolVar(&cfg.PromptCache, "prompt-cache", false,
+		"Lead each prompt with the action catalog and mark it as a cacheable prefix (cache_control: ephemeral on its content part), "+
+			"for endpoints that read it. Off by default, and off, the request is byte-for-byte what it is today. "+
+			"Only for an OpenAI-compatible --model endpoint: ignored with --local-model; an endpoint that rejects the field fails the call. Ignored with --execute.")
 	f.BoolVar(&responseSchema, "response-schema", false,
 		"Compile the record's filtered catalog into a JSON Schema and send it as response_format, "+
 			"constraining the model's completion. Off by default, and off, the request is byte-for-byte "+
@@ -193,6 +197,7 @@ func runGrow(ctx context.Context, out, errOut io.Writer, cfg GrowConfig, respons
 	// model fails while nothing has been written, rather than creating files
 	// and then failing at the call for a reason the user could have been told
 	// first.
+	promptCache := false
 	var client selection.Client
 	if !cfg.Check && !cfg.Stamp && (stopAfter == 0 || stopAfter >= pipeline.PhaseSelect) {
 		var localCfg selection.LocalConfig
@@ -235,6 +240,10 @@ func runGrow(ctx context.Context, out, errOut io.Writer, cfg GrowConfig, respons
 			built, err := selection.NewOpenAI(cfg.Model)
 			if err != nil {
 				return err
+			}
+			if cfg.PromptCache {
+				built.WithPromptCache()
+				promptCache = true
 			}
 			client = built
 		}
@@ -296,6 +305,7 @@ func runGrow(ctx context.Context, out, errOut io.Writer, cfg GrowConfig, respons
 		Variables:      variables,
 		Log:            log,
 		FullCatalog:    cfg.FullCatalog,
+		PromptCache:    promptCache,
 		Prompt:         pc.text,
 		Prior:          pc.prior,
 	})

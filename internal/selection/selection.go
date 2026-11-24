@@ -41,6 +41,12 @@ const (
 type Message struct {
 	Role    string
 	Content string
+
+	// CacheBreak, when positive, is a byte offset into Content: the bytes
+	// before it are the stable prefix of the request. Content always holds the
+	// whole text, so a client that ignores CacheBreak sends exactly what it
+	// would without it. Only --prompt-cache sets it.
+	CacheBreak int
 }
 
 // Completion is one model response: the message, and what the call cost.
@@ -104,6 +110,10 @@ type Request struct {
 	// select a region another record owns - which Phase 7 would refuse
 	// (prov-2026-cc73cf61).
 	Present []Present
+
+	// PromptCache puts the catalog first in the user message and marks it as
+	// the cacheable prefix. Select sets it from Options.PromptCache.
+	PromptCache bool
 }
 
 // Present is one region another record owns, as the prompt names it: where it
@@ -141,6 +151,11 @@ type Options struct {
 	// side-by-side comparison, or for the eval harness measuring the filter's
 	// effect - and it changes nothing about validation either way.
 	FullCatalog bool
+
+	// PromptCache asks for the catalog to lead the user message and be marked
+	// as a cacheable prefix. Off by default: the prompt is then byte-for-byte
+	// what it has always been.
+	PromptCache bool
 
 	// Output is the directory the run's files live under. The syntax check
 	// reads each file from it to apply the answer in memory
@@ -325,6 +340,7 @@ func Select(ctx context.Context, client Client, req Request, opts Options) (Answ
 		log.Info("response schema compiled", "record", req.RecordID, "schema", string(responseSchema))
 	}
 
+	req.PromptCache = opts.PromptCache
 	prompt, err := Prompt(req, promptCat)
 	if err != nil {
 		return Answer{}, err

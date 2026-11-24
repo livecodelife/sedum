@@ -86,6 +86,8 @@ func Prompt(req Request, cat catalog.Catalog) ([]Message, error) {
 		return nil, fmt.Errorf("record %s: building the action catalog: %w", req.RecordID, err)
 	}
 
+	actions := "## Actions\n\n" + string(payload) + "\n"
+
 	var b strings.Builder
 
 	b.WriteString("## The change\n\n")
@@ -115,7 +117,11 @@ func Prompt(req Request, cat catalog.Catalog) ([]Message, error) {
 	if len(writable) == 0 {
 		b.WriteString("No file in this change can be written to, so no action applies.\n")
 	} else {
-		b.WriteString("These files exist and are the only ones the actions below may reach:\n\n")
+		if req.PromptCache {
+			b.WriteString("These files exist and are the only ones the actions in the Actions section may reach:\n\n")
+		} else {
+			b.WriteString("These files exist and are the only ones the actions below may reach:\n\n")
+		}
 		for _, f := range writable {
 			fmt.Fprintf(&b, "- %s\n", f)
 		}
@@ -133,9 +139,19 @@ func Prompt(req Request, cat catalog.Catalog) ([]Message, error) {
 		}
 	}
 
-	b.WriteString("\n## Actions\n\n")
-	b.Write(payload)
+	if req.PromptCache {
+		// The catalog leads, so the bytes before the break are the same for
+		// every call that shares a catalog: the retry and completeness
+		// re-prompts of one record, and any record filtered to the same
+		// actions. The record's own text follows.
+		return []Message{
+			{Role: RoleSystem, Content: systemPrompt},
+			{Role: RoleUser, Content: actions + "\n" + b.String(), CacheBreak: len(actions)},
+		}, nil
+	}
+
 	b.WriteString("\n")
+	b.WriteString(actions)
 
 	return []Message{
 		{Role: RoleSystem, Content: systemPrompt},

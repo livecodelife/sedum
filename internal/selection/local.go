@@ -121,7 +121,7 @@ func (l *Local) Complete(ctx context.Context, messages []Message) (Completion, e
 		Model:       l.modelID,
 		Temperature: 0,
 		MaxTokens:   maxCompletionTokens(),
-		Messages:    wire(messages),
+		Messages:    wire(messages, false),
 	})
 	if err != nil {
 		return Completion{}, fmt.Errorf("local model %s: %w", l.modelID, err)

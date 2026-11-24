@@ -952,6 +952,7 @@ sedum grow --generators ./generators --records ./provenance --output ./build
 | `--log <path>` | Run log location. Defaults to `.sedum/run.log`. |
 | `-v, --verbose` | Mirror the run log to stdout. |
 | `--full-catalog` | Show the model every exposed action, including ones no authorized path can reach. Ignored with `--execute`. |
+| `--prompt-cache` | Lead each prompt with the action catalog and mark it as a cacheable prefix (`cache_control: ephemeral` on its content part), for endpoints that read it. Off by default; off, the request is byte-for-byte what it is today. OpenAI-compatible `--model` endpoints only; ignored with `--local-model`. Ignored with `--execute`. |
 | `--response-schema` | Compile the record's filtered catalog into a JSON Schema and send it as `response_format`, constraining the model's completion. Off by default; off, the request is byte-for-byte what it is today. Fails clearly if the endpoint rejects `response_format`, or if the client in use (the bundled local default among them) does not support it at all — never falls back unconstrained. Ignored with `--execute`. |
 
 `--record` and `--dry-run` compose. Together they capture a recording without writing any generated files — the model runs, its output is validated and saved, and nothing is created. Without `--dry-run`, the run records and executes in the same pass.

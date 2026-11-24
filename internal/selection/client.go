@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"strconv"
 
@@ -29,6 +30,9 @@ const (
 type OpenAI struct {
 	client *openai.Client
 	model  string
+	cache  bool
+
+	baseCfg openai.ClientConfig
 }
 
 // NewOpenAI builds a client for the named model.
@@ -61,7 +65,21 @@ func NewOpenAI(model string) (*OpenAI, error) {
 	if baseURL != "" {
 		cfg.BaseURL = baseURL
 	}
-	return &OpenAI{client: openai.NewClientWithConfig(cfg), model: model}, nil
+	return &OpenAI{client: openai.NewClientWithConfig(cfg), model: model, baseCfg: cfg}, nil
+}
+
+// WithPromptCache makes the client send a message that carries a CacheBreak as
+// two content parts, the first marked {"cache_control": {"type": "ephemeral"}}
+// - the form Anthropic-style endpoints (directly, or behind OpenRouter or
+// LiteLLM) read as a cache breakpoint. Endpoints that cache automatically need
+// nothing; an endpoint that rejects the field fails the call, clearly, with its
+// own message. Without it a CacheBreak is ignored and the request is unchanged.
+func (o *OpenAI) WithPromptCache() *OpenAI {
+	o.cache = true
+	cfg := o.baseCfg
+	cfg.HTTPClient = &http.Client{Transport: cacheControlTransport{base: http.DefaultTransport}}
+	o.client = openai.NewClientWithConfig(cfg)
+	return o
 }
 
 // Complete sends the conversation and returns the model's message.
@@ -91,7 +109,7 @@ func (o *OpenAI) Complete(ctx context.Context, messages []Message) (Completion, 
 		Model:       o.model,
 		Temperature: 0,
 		MaxTokens:   maxCompletionTokens(),
-		Messages:    wire(messages),
+		Messages:    wire(messages, o.cache),
 	})
 	if err != nil {
 		return Completion{}, fmt.Errorf("model %s: %w", o.model, err)
@@ -135,7 +153,7 @@ func (o *OpenAI) CompleteWithSchema(ctx context.Context, messages []Message, sch
 		Model:       o.model,
 		Temperature: 0,
 		MaxTokens:   maxCompletionTokens(),
-		Messages:    wire(messages),
+		Messages:    wire(messages, o.cache),
 		ResponseFormat: &openai.ChatCompletionResponseFormat{
 			Type: openai.ChatCompletionResponseFormatTypeJSONSchema,
 			JSONSchema: &openai.ChatCompletionResponseFormatJSONSchema{
@@ -168,9 +186,16 @@ type rawSchema []byte
 
 func (r rawSchema) MarshalJSON() ([]byte, error) { return r, nil }
 
-func wire(messages []Message) []openai.ChatCompletionMessage {
+func wire(messages []Message, cache bool) []openai.ChatCompletionMessage {
 	out := make([]openai.ChatCompletionMessage, 0, len(messages))
 	for _, m := range messages {
+		if cache && m.CacheBreak > 0 && m.CacheBreak < len(m.Content) {
+			out = append(out, openai.ChatCompletionMessage{Role: m.Role, MultiContent: []openai.ChatMessagePart{
+				{Type: openai.ChatMessagePartTypeText, Text: m.Content[:m.CacheBreak]},
+				{Type: openai.ChatMessagePartTypeText, Text: m.Content[m.CacheBreak:]},
+			}})
+			continue
+		}
 		out = append(out, openai.ChatCompletionMessage{Role: m.Role, Content: m.Content})
 	}
 	return out

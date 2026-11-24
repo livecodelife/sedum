@@ -87,6 +87,9 @@ type GrowConfig struct {
 	// path could ever match it.
 	FullCatalog bool
 
+	// PromptCache marks the catalog as a cacheable prompt prefix (opt-in).
+	PromptCache bool
+
 	// Prompt and PromptFile are caller text for Phase 4's supplementary
 	// section (prov-2026-e4bab53b). PromptFile is a path, or "-" for stdin.
 	// They are mutually exclusive and are read by the command, not here.
@@ -187,6 +190,9 @@ func (c *GrowConfig) IgnoredFlags() []string {
 	}
 	if c.FullCatalog {
 		ignored = append(ignored, "--full-catalog (replay invokes no model, so nothing builds a prompt)")
+	}
+	if c.PromptCache {
+		ignored = append(ignored, "--prompt-cache (replay invokes no model, so nothing builds a prompt)")
 	}
 	if c.Prompt != "" {
 		ignored = append(ignored, "--prompt (replay invokes no model, so nothing builds a prompt)")
