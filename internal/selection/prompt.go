@@ -81,7 +81,13 @@ If no action in the catalog applies to the change, return {"invocations": []}.`
 // deciding what the change means - which is the one judgment this whole design
 // keeps out of the tool.
 func Prompt(req Request, cat catalog.Catalog) ([]Message, error) {
-	payload, err := catalog.ForPrompt(cat).JSON()
+	var payload []byte
+	var err error
+	if req.CompactCatalog {
+		payload, err = catalog.ForPrompt(cat).CompactJSON()
+	} else {
+		payload, err = catalog.ForPrompt(cat).JSON()
+	}
 	if err != nil {
 		return nil, fmt.Errorf("record %s: building the action catalog: %w", req.RecordID, err)
 	}

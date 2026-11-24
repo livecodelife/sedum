@@ -464,11 +464,20 @@ func (c Catalog) Names() []string {
 // characters Go's encoder would otherwise escape, and a prompt carrying
 // & where the package said & is harder for a model to read and harder for
 // an author to recognise as their own configuration.
-func (c Catalog) JSON() ([]byte, error) {
+func (c Catalog) JSON() ([]byte, error) { return c.encode("  ") }
+
+// CompactJSON renders the same catalog with no indentation or newlines. It is
+// the same document as JSON, byte-for-byte equal once whitespace outside
+// strings is removed, and is what --compact-catalog sends the model.
+func (c Catalog) CompactJSON() ([]byte, error) { return c.encode("") }
+
+func (c Catalog) encode(indent string) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)
-	enc.SetIndent("", "  ")
+	if indent != "" {
+		enc.SetIndent("", indent)
+	}
 	if err := enc.Encode(c); err != nil {
 		return nil, err
 	}

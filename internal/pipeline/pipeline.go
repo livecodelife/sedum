@@ -134,6 +134,9 @@ type Config struct {
 	// ever match it - the prompt every version before this one sent.
 	FullCatalog bool
 
+	// CompactCatalog sends the catalog to the model as unindented JSON.
+	CompactCatalog bool
+
 	// Prompt is caller-supplied text added to every selected record's prompt,
 	// in the supplementary section. Blank or whitespace-only adds nothing.
 	Prompt string
@@ -602,7 +605,7 @@ func selectAll(ctx context.Context, cfg Config, records *record.Set, files []res
 			Prompt:      cfg.Prompt,
 			Prior:       prior[rec.ID],
 			Present:     presentFor(rec.ID, byRecord[rec.ID].found, owners),
-		}, selection.Options{Retries: cfg.Retries, Variables: variables, Log: log, FullCatalog: cfg.FullCatalog, Output: cfg.Output, Repair: cfg.Repair, Verify: cfg.Verify})
+		}, selection.Options{Retries: cfg.Retries, Variables: variables, Log: log, FullCatalog: cfg.FullCatalog, CompactCatalog: cfg.CompactCatalog, Output: cfg.Output, Repair: cfg.Repair, Verify: cfg.Verify})
 		if err != nil {
 			return nil, err
 		}

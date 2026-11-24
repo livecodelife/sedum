@@ -104,6 +104,10 @@ type Request struct {
 	// select a region another record owns - which Phase 7 would refuse
 	// (prov-2026-cc73cf61).
 	Present []Present
+
+	// CompactCatalog renders the catalog in the prompt without indentation.
+	// Select sets it from Options.CompactCatalog; callers leave it false.
+	CompactCatalog bool
 }
 
 // Present is one region another record owns, as the prompt names it: where it
@@ -141,6 +145,11 @@ type Options struct {
 	// side-by-side comparison, or for the eval harness measuring the filter's
 	// effect - and it changes nothing about validation either way.
 	FullCatalog bool
+
+	// CompactCatalog sends the catalog as unindented JSON, which carries the
+	// same content in fewer bytes. Off by default: the prompt is then
+	// byte-for-byte what it has always been.
+	CompactCatalog bool
 
 	// Output is the directory the run's files live under. The syntax check
 	// reads each file from it to apply the answer in memory
@@ -325,6 +334,7 @@ func Select(ctx context.Context, client Client, req Request, opts Options) (Answ
 		log.Info("response schema compiled", "record", req.RecordID, "schema", string(responseSchema))
 	}
 
+	req.CompactCatalog = opts.CompactCatalog
 	prompt, err := Prompt(req, promptCat)
 	if err != nil {
 		return Answer{}, err

@@ -123,6 +123,9 @@ Nothing is created that a provenance record did not authorize.`,
 	f.BoolVarP(&cfg.Verbose, "verbose", "v", false, "Mirror the run log to stdout.")
 	f.BoolVar(&cfg.FullCatalog, "full-catalog", false,
 		"Show the model every exposed action, including ones no authorized path can reach. Ignored with --execute.")
+	f.BoolVar(&cfg.CompactCatalog, "compact-catalog", false,
+		"Send the action catalog in the prompt as unindented JSON: same content, far fewer bytes. "+
+			"Off by default, and off, the prompt is byte-for-byte what it is today. Ignored with --execute.")
 	f.BoolVar(&responseSchema, "response-schema", false,
 		"Compile the record's filtered catalog into a JSON Schema and send it as response_format, "+
 			"constraining the model's completion. Off by default, and off, the request is byte-for-byte "+
@@ -296,6 +299,7 @@ func runGrow(ctx context.Context, out, errOut io.Writer, cfg GrowConfig, respons
 		Variables:      variables,
 		Log:            log,
 		FullCatalog:    cfg.FullCatalog,
+		CompactCatalog: cfg.CompactCatalog,
 		Prompt:         pc.text,
 		Prior:          pc.prior,
 	})

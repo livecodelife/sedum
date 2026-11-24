@@ -87,6 +87,9 @@ type GrowConfig struct {
 	// path could ever match it.
 	FullCatalog bool
 
+	// CompactCatalog sends the catalog as unindented JSON (opt-in).
+	CompactCatalog bool
+
 	// Prompt and PromptFile are caller text for Phase 4's supplementary
 	// section (prov-2026-e4bab53b). PromptFile is a path, or "-" for stdin.
 	// They are mutually exclusive and are read by the command, not here.
@@ -187,6 +190,9 @@ func (c *GrowConfig) IgnoredFlags() []string {
 	}
 	if c.FullCatalog {
 		ignored = append(ignored, "--full-catalog (replay invokes no model, so nothing builds a prompt)")
+	}
+	if c.CompactCatalog {
+		ignored = append(ignored, "--compact-catalog (replay invokes no model, so nothing builds a prompt)")
 	}
 	if c.Prompt != "" {
 		ignored = append(ignored, "--prompt (replay invokes no model, so nothing builds a prompt)")
