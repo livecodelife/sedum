@@ -1,9 +1,9 @@
 id: prov-2026-8210461f
 title: 'go: internal/cli/root.go, NewRootCommand'
 type: imprint
-status: implemented
-version: 1
-reason: ""
+status: open
+version: 2
+reason: Refresh spec hash after markers_test.go counted the handover subcommand
 created_at: "2026-10-26"
 author: calebcowen@gmail.com
 intent: The NewRootCommand function registers the markers command on the root command.
@@ -18,7 +18,7 @@ forbidden_scope: []
 implements: prov-2026-0a398351
 implements_version: 1
 related: []
-sealed_at_sha: 61566e73718cb99e4d7aad3ff12fb8e874294e20
+sealed_at_sha: ""
 associated_specs:
   - path: internal/cli/markers_test.go
     run_command: go test ./internal/cli/ -run '^TestRootHasMarkers$' -count=1
