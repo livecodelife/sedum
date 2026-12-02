@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`sedum markers handover`** moves region ownership from one record to another after a record is split into per-function imprints, with no model call: it rewrites each named region's marker and moves its recording entry, refuses everything unless a replay of the result is byte-identical, and is a no-op when run twice (livecodelife/sedum#70).
+
 ## 0.14.0
 
 - **gen_hash covers a record's shape.** sedum now reads the record's optional `shape` (the skeleton: one entry per file) and hands it to the shared provenance library, so a marker's `gen` is the same gen_hash graft and every other tool computes. Provenance bumped to dbb6d0d (the library change that added shape to gen_hash).

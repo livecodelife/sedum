@@ -1253,6 +1253,27 @@ Rewrites every v1 marker under `--output` as a v2 marker and writes the recordin
 | `--dry-run` | Report what would be migrated and write nothing. |
 | `--var <name>=<value>` | Bind a variable a generator package declares. Repeatable. |
 
+### `sedum markers handover`
+
+```
+sedum markers handover --generators ./generators --records ./provenance --from <old-record> --to <new-record> --region <file>:<name>... [--output .] [--dry-run] [--var <name>=<value>]...
+```
+
+Hands region ownership from one record to another after a record is split into per-function imprints, with no model call and no change to any region's text. Each named region's marker is rewritten to name `--to` and its current `gen` (through the same marker code `grow` uses), and the region's recording entry and invocation move from `--from`'s recording to `--to`'s, which is created when it does not exist. Afterwards `sedum grow --only <new imprint>` and `sedum replay` work on the moved regions, and `sedum grow --check` reports them current.
+
+A region is named `<file>:<name>`: the function, type or method name (`Receiver.Method` for a method), or an import path. Nothing is written unless every region is owned by `--from`, unedited, inside the scope of `--to`, and a replay of the two resulting recordings reproduces every touched file byte for byte; any failure refuses the whole handover and writes nothing. A region `--to` already owns is reported and left, so running it twice changes nothing. The report lists `moved` and `unchanged` regions; any refusal makes the command exit non-zero.
+
+| Flag | Description |
+|---|---|
+| `--generators <path>` | Generators directory. Required. |
+| `--records <path>` | Records directory. Required. |
+| `--from <id>` | The record that owns the regions now. Required. |
+| `--to <id>` | The record that takes them over. Required. |
+| `--region <file>:<name>` | A region to hand over. Repeatable; at least one. |
+| `--output <path>` | Directory the files are read from and written to. Default `.`. |
+| `--dry-run` | Verify and report, write nothing. |
+| `--var <name>=<value>` | Bind a variable a generator package declares. Repeatable. |
+
 ### `sedum regions`
 
 ```
