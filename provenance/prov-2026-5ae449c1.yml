@@ -2,11 +2,11 @@ id: prov-2026-5ae449c1
 title: sedum markers handover moves region ownership between records with no model
 type: blueprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Drop history phrase and duplicate flags constraint
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
-intent: Ownership of named regions should move from one record to another, after the first record is split, by a command that calls no model and never changes a region's text.
+intent: Ownership of named regions should move from one record to another by a command that calls no model and never changes a region's text.
 constraints:
   - sedum markers handover moves the ownership of the named regions from the record given by --from to the record given by --to
   - A region is named by a selector of the form <file>:<name>
@@ -41,7 +41,6 @@ constraints:
   - A handover is refused unless every named region is a v2 region owned by the old record
   - A refused handover's error message names the region selector
   - A refused handover's error message names the reason for the refusal
-  - All five flags (generators, records, from, to, region) are required
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover.go

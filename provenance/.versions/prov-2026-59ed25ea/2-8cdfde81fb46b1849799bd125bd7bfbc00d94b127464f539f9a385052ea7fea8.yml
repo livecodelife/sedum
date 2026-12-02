@@ -1,0 +1,57 @@
+id: prov-2026-59ed25ea
+version: 2
+content_hash: sha256:8cdfde81fb46b1849799bd125bd7bfbc00d94b127464f539f9a385052ea7fea8
+parent_hash: sha256:8163bed38aec66bb88a29a0262a03a3e7da4d9ef2a80f5093679337ed405653e
+reason: Separate each requirement from the collaborator shape
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:52:55Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-59ed25ea
+  title: 'go: internal/pipeline/handover.go, checkHandoverMove'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The checkHandoverMove function checks that one region may be handed to the new record.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, sel (a string, the selector), file (a string, the file path), pkg (a pointer to genpkg.Package), r (an inject.Region), owners (a map from string to inject.Owner), to (a pointer to record.Record), fromID (a string, the old record's canonical id) and fromRaw (a string, the old record id as the user gave it)
+    - The function returns note (a HandoverNote), move (a bool) and err (an error), in that order
+    - 'The function adds no imports: fmt and inject come from the file''s import list'
+    - genpkg.Package is defined in github.com/livecodelife/sedum/internal/genpkg, used as a type
+    - inject.Region, inject.Owner and inject.OwnedRegion are defined in github.com/livecodelife/sedum/internal/inject, used as types
+    - record.Record is defined in github.com/livecodelife/sedum/internal/record, used as a type
+    - The note's Path is the file path
+    - The note's Action and Variant are the marker's Action and Variant
+    - The note's Name is the part of sel after its first colon
+    - The owner of the region is the string returned by inject.Canonical, which receives the owners map and the marker's Record string
+    - The new record's id is the ID field of the record to
+    - When the owner is the new record's id, it returns the note with Why set to the text already owned by, a space and the new record's id
+    - When the owner is the new record's id, it returns move false and a nil error
+    - When the owner is neither the new record's id nor fromID, it returns an error
+    - That error's text is region, a space, sel, a space, is owned by, a space, the marker's Record as written, a comma, a space, not, a space and fromRaw
+    - A moved region's note has an empty Why
+    - The body state is the result of the BodyState method of an inject.OwnedRegion holding Path file, Package pkg and Region r; the method takes no argument
+    - When the body state is not inject.BodyIntact it returns an error
+    - That error's text is region, a space, sel, a colon, a space and its text does not match its body hash
+    - When to does not authorize the file it returns an error
+    - That error's text is region, a space, sel, a space, record, a space, the new record's id, a space, does not authorize, a space and the file path
+    - When to forbids the file it returns an error
+    - That error's text is region, a space, sel, a space, record, a space, the new record's id, a space, forbids, a space, the file path, a space, through, a space and the entry
+    - 'The checks run in this order: owned by the new record, owned by another record, body state, authorization, forbidden scope'
+    - On a refusal it returns move false
+    - On success it returns the note, move true and a nil error
+    - The new record must authorize the file
+    - The Authorizes method of record.Record receives a path string and returns a bool
+    - The new record must not forbid the file
+    - The Forbids method of record.Record receives a path string and returns the covering entry as a string and a bool that is true when forbidden
+  affected_scope:
+    - internal/pipeline/handover.go
+    - internal/cli/markers_handover_test.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

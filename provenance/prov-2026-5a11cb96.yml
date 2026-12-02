@@ -2,8 +2,8 @@ id: prov-2026-5a11cb96
 title: 'go: internal/cli/markers_handover.go, newMarkersHandoverCommand'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: State defaultOutput as a string and the required flags once
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The newMarkersHandoverCommand function builds the markers handover command.
@@ -22,12 +22,9 @@ constraints:
   - It has the string flag --records with an empty default
   - It has the string flag --from with an empty default
   - It has the string flag --to with an empty default
-  - It has the string flag --output, defaulting to defaultOutput, defined in package cli
   - It has the repeatable string-array flag --region, whose values are <file>:<name>
   - It has the bool flag --dry-run, false by default
   - It has the repeatable string-array flag --var, whose values are name=value
-  - The flags generators, records, from, to and region are required
-  - They are marked required with mustMarkRequired, defined in package cli, which receives the command and the flag names as strings and returns nothing
   - Running without a required flag fails with an error
   - The --var values are parsed with parseVars, defined in package cli, which receives a slice of strings and returns a map[string]string and an error
   - An error from parseVars is returned
@@ -46,12 +43,14 @@ constraints:
   - The command's Long text says no region's text changes
   - The command's Long text says how a region is named
   - The command's Long text says running it twice changes nothing
+  - It has the string flag --output, whose default is defaultOutput, a string defined in package cli
+  - The flags generators, records, from, to and region are marked required with mustMarkRequired, defined in package cli, which receives the command and the flag names as strings and returns nothing
 affected_scope:
   - internal/cli/markers_handover.go
   - internal/cli/markers_handover_test.go
 forbidden_scope: []
 implements: prov-2026-5ae449c1
-implements_version: 1
+implements_version: 2
 related: []
 sealed_at_sha: ""
 associated_specs:

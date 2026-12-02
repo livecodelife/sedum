@@ -2,8 +2,8 @@ id: prov-2026-3990a405
 title: 'go: internal/pipeline/handover.go, rewriteHandoverMarkers'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Use handoverMove and inject types without restating their definitions
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The rewriteHandoverMarkers function returns each touched file's text with the moved regions' opening markers naming the new record.
@@ -26,11 +26,8 @@ constraints:
   - No other text of the file changes
   - An error from Open is returned as an error whose text is region, a space, the file path, a colon, the move's name, a colon, a space and the Open error, wrapping it
   - Only files with at least one move appear in the result
-  - inject.Region has the fields Marker (an inject.Marker), Start (an int) and BodyHash (a string)
-  - inject.Marker has the string fields Record and Gen
-  - handoverMove is an unexported struct type defined in package pipeline, in the same file
-  - handoverMove has the string field path, the field pkg (a pointer to genpkg.Package), the field region (an inject.Region), the string field name and the string field content
-  - inject.Marker, from github.com/livecodelife/sedum/internal/inject, has the string fields Action, Variant, KwargsHash, Record and Gen, and the field Kwargs, a map from string to any
+  - Each move is a handoverMove, defined in package pipeline; the function reads its region, pkg, name and content fields
+  - The function reads the Start offset and the Marker of the move's region, an inject.Region, and sets the Record and Gen of the Marker copy
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover_test.go

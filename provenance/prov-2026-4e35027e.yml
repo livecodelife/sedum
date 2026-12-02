@@ -2,8 +2,8 @@ id: prov-2026-4e35027e
 title: 'go: internal/pipeline/handover.go, handoverSelect'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Split compound constraints and state marker field types
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The handoverSelect function resolves each region selector to the one region it names and checks that it may move.
@@ -23,11 +23,9 @@ constraints:
   - The package used is chosen by packageDeclaringActions, defined in package pipeline, which receives the packages set, the relative file path string, the file's text string and the first claiming package, and returns a pointer to genpkg.Package
   - The regions of the file are found with inject.FindRegions, which receives the package's Comment() value and the file's text and returns a slice of inject.Region and an error
   - An error from inject.FindRegions is returned as file, a space, the file path, a colon, a space and the error, wrapping it
-  - Only regions whose marker is not Foreign and whose marker Version is 2 are candidates
   - A candidate matches the selector when one of the names regionNames returns for its marker equals the selector's name
   - regionNames is defined in package pipeline, receives an inject.Marker and returns a slice of strings
   - The one matching region is checked with checkHandoverMove, defined in package pipeline
-  - checkHandoverMove receives, in order, the selector string, the file path string, the pointer to genpkg.Package, the inject.Region, the owners map, the new record's pointer to record.Record, the old record's canonical id string and the config's From string as written, and returns a HandoverNote, a bool saying whether to move and an error
   - An error from checkHandoverMove is returned as it is, with a nil slice and a nil report
   - A note whose move bool is false is added to the report's Unchanged and the region is not moved
   - A note whose move bool is true is added to the report's Moved
@@ -35,13 +33,18 @@ constraints:
   - The returned slice holds the moves in the order of the selectors
   - The report is returned non-nil on success, with empty Files and Recordings
   - When no region matches it fails with an error whose text is region, a space, the selector, a colon, a space and no v2 region of that name in the file
-  - When more than one region matches it fails with an error whose text is region, a space, the selector, a colon, a space, the number of matches, a space and regions have that name; name the receiver too
+  - Only regions whose marker's Foreign field, a bool, is false are candidates
+  - Only regions whose marker's Version field, an int, equals 2 are candidates
+  - checkHandoverMove receives, in order, the selector string, the file path string, the pointer to genpkg.Package, the inject.Region, the owners map, the new record's pointer to record.Record, the old record's canonical id string and the config's From string as written
+  - checkHandoverMove returns, in order, a HandoverNote, a bool saying whether to move and an error
+  - When more than one region matches it fails with an error whose text is region, a space, the selector, a colon, a space, the number of matches as a decimal integer, a space and regions have that name
+  - The error for more than one match ends, after the words regions have that name, with a semicolon, a space and the words name the receiver too
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover_test.go
 forbidden_scope: []
 implements: prov-2026-5ae449c1
-implements_version: 1
+implements_version: 2
 related: []
 sealed_at_sha: ""
 associated_specs:

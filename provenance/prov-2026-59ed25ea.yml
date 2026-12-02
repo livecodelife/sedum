@@ -2,8 +2,8 @@ id: prov-2026-59ed25ea
 title: 'go: internal/pipeline/handover.go, checkHandoverMove'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: Separate each requirement from the collaborator shape
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The checkHandoverMove function checks that one region may be handed to the new record.
@@ -28,15 +28,17 @@ constraints:
   - The body state is the result of the BodyState method of an inject.OwnedRegion holding Path file, Package pkg and Region r; the method takes no argument
   - When the body state is not inject.BodyIntact it returns an error
   - That error's text is region, a space, sel, a colon, a space and its text does not match its body hash
-  - The new record must authorize the file; the Authorizes method of record.Record receives a path string and returns a bool
   - When to does not authorize the file it returns an error
   - That error's text is region, a space, sel, a space, record, a space, the new record's id, a space, does not authorize, a space and the file path
-  - The new record must not forbid the file; the Forbids method of record.Record receives a path string and returns the covering entry as a string and a bool that is true when forbidden
   - When to forbids the file it returns an error
   - That error's text is region, a space, sel, a space, record, a space, the new record's id, a space, forbids, a space, the file path, a space, through, a space and the entry
   - 'The checks run in this order: owned by the new record, owned by another record, body state, authorization, forbidden scope'
   - On a refusal it returns move false
   - On success it returns the note, move true and a nil error
+  - The new record must authorize the file
+  - The Authorizes method of record.Record receives a path string and returns a bool
+  - The new record must not forbid the file
+  - The Forbids method of record.Record receives a path string and returns the covering entry as a string and a bool that is true when forbidden
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover_test.go

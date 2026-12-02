@@ -2,8 +2,8 @@ id: prov-2026-4f1aedd1
 title: 'go: internal/pipeline/handover.go, moveRecordingEntry'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 3
+reason: Use handoverMove and inject types without restating their definitions
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The moveRecordingEntry function moves one region's entry and invocation from the old record's recording to the new one's.
@@ -40,13 +40,15 @@ constraints:
   - When a refusal is returned, neither record has been changed
   - When no entry has that key it returns an error
   - That error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and has no entry for it
-  - When the entry's KwargsHash differs from the marker's KwargsHash it returns an error
-  - When the entry's Body differs from the region's BodyHash it returns an error
-  - That error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and holds different hashes than the marker
-  - handoverMove is an unexported struct type defined in package pipeline, in the same file
-  - handoverMove has the string field path, the field pkg (a pointer to genpkg.Package), the field region (an inject.Region), the string field name and the string field content
-  - inject.Marker, from github.com/livecodelife/sedum/internal/inject, has the string fields Action, Variant, KwargsHash, Record and Gen, and the field Kwargs, a map from string to any
-  - inject.Region, from github.com/livecodelife/sedum/internal/inject, has the field Marker (an inject.Marker) and the string field BodyHash
+  - recording.DefaultPhase, from the recording package, is a string constant whose value is default
+  - recording.Package has the field Extensions, a slice of strings
+  - When the entry's KwargsHash differs from the marker's KwargsHash, both strings, it returns an error
+  - The KwargsHash mismatch error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and holds different hashes than the marker
+  - When the entry's Body differs from the region's BodyHash, both strings, it returns an error
+  - The Body mismatch error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and holds different hashes than the marker
+  - The move m is a handoverMove, defined in package pipeline; the function reads its path, region and name fields
+  - The marker is the Marker of the move's region, an inject.Marker; the function reads its Action, Variant, Kwargs and KwargsHash
+  - The region's BodyHash is read from the move's region, an inject.Region
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover_test.go

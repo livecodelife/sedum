@@ -2,8 +2,8 @@ id: prov-2026-003501a4
 title: 'go: internal/pipeline/handover.go, verifyHandover'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 3
+reason: Split compound constraints into one requirement each
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The verifyHandover function replays the two resulting recordings into a temporary copy and refuses unless every touched file comes out as the handover would write it.
@@ -17,8 +17,6 @@ constraints:
   - The temporary directory is removed when the function returns
   - A failure to make the directory is returned as it is
   - It builds one merged recording.Recording
-  - The merged recording's Variables and SedumVersion are those of the first recording of the list
-  - The merged recording's Packages starts empty and takes every recording's Packages entries in list order, so a later recording's entry replaces an earlier one with the same name
   - The merged recording's Records are the Records of each recording appended in list order
   - Each file named by the Files of any record of any recording is considered once, the first time it is met
   - The file's current text is read from the file path under the config's Output
@@ -40,6 +38,18 @@ constraints:
   - That error's text is a replay of the recordings after the handover would change, a space, the changed paths sorted and joined with a comma and a space, a semicolon, a space and nothing was written
   - It returns nil when no file changed
   - It never writes under the config's Output
+  - The merged recording's Variables are those of the first recording of the list
+  - The merged recording's SedumVersion is that of the first recording of the list
+  - The merged recording's Packages starts empty
+  - The merged recording's Packages takes the Packages entries of every recording in list order
+  - When two recordings have a Packages entry with the same name, the later recording's entry replaces the earlier one
+  - recording.Recording has the field Variables, a map from string to string
+  - recording.Recording has the string field SedumVersion
+  - recording.Recording has the field Packages, a map from string to recording.Package, and the field Records, a slice of recording.Record
+  - recording.Record has the field Files, a slice of recording.File
+  - recording.File has the string field Path
+  - ReplayConfig has the string fields Generators, Output and Records
+  - ReplayConfig has the field Variables, a map from string to string
 affected_scope:
   - internal/pipeline/handover.go
   - internal/cli/markers_handover_test.go
