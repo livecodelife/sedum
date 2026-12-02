@@ -1,0 +1,73 @@
+id: prov-2026-5a11cb96
+version: 5
+content_hash: sha256:896bfa20127c94c069020bb0f81b2b08cfd7a374051c431c7c34693b13d92c0e
+parent_hash: sha256:da6f629caf04c9c106955289eec112a2714464acdae64fc5429306d10c686de5
+reason: Give the help text a checkable shape for readers of the published CLI
+author: calebcowen@gmail.com
+created_at: "2026-12-02T16:17:07Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-5a11cb96
+  title: 'go: internal/cli/markers_handover.go, newMarkersHandoverCommand'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The newMarkersHandoverCommand function builds the markers handover command.
+  constraints:
+    - The function lives in internal/cli/markers_handover.go, package cli
+    - The file imports, stated once here for every function in the file, the standard library packages fmt and io, as values
+    - The file imports github.com/spf13/cobra, as a value
+    - The file imports github.com/livecodelife/sedum/internal/pipeline, as a value
+    - The function is unexported
+    - The function takes no argument
+    - The function returns a pointer to cobra.Command
+    - The command's Use is handover
+    - The command's Short is Hand regions from one record to another
+    - The command takes no positional argument
+    - It has the string flag --generators with an empty default
+    - It has the string flag --records with an empty default
+    - It has the string flag --from with an empty default
+    - It has the string flag --to with an empty default
+    - It has the repeatable string-array flag --region, whose values are <file>:<name>
+    - It has the bool flag --dry-run, false by default
+    - It has the repeatable string-array flag --var, whose values are name=value
+    - Running without a required flag fails with an error
+    - The --var values are parsed with parseVars, defined in package cli, which receives a slice of strings and returns a map[string]string and an error
+    - An error from parseVars is returned
+    - It calls pipeline.Handover, which receives a pipeline.HandoverConfig by value and returns a pointer to pipeline.HandoverReport and an error
+    - The HandoverConfig's Generators, Records, Output, From and To are the flag values
+    - The HandoverConfig's Regions are the --region values
+    - The HandoverConfig's Variables are the parsed variables
+    - The HandoverConfig's DryRun is the --dry-run value
+    - An error from pipeline.Handover is returned
+    - When Handover returns an error nothing is printed
+    - On success it calls printHandover, defined in package cli
+    - printHandover receives an io.Writer, a pointer to pipeline.HandoverReport and the dry-run bool, and returns an error
+    - The writer given to printHandover is the command's standard output, as returned by the command's OutOrStdout method
+    - The error from printHandover is returned
+    - The command's Long text says it moves the ownership of the named regions without regenerating any code
+    - The command's Long text says no region's text changes
+    - The command's Long text says how a region is named
+    - The command's Long text says running it twice changes nothing
+    - It has the string flag --output, whose default is defaultOutput, a string defined in package cli
+    - mustMarkRequired is defined in package cli; it receives the command and flag names as strings and returns nothing
+    - The generators flag is marked required with mustMarkRequired
+    - The records flag is marked required with mustMarkRequired
+    - The from flag is marked required with mustMarkRequired
+    - The to flag is marked required with mustMarkRequired
+    - The region flag is marked required with mustMarkRequired
+    - The command's Long text gives an example invocation of handover using the generators, records, from, to and region flags
+    - The command's Long text says to use handover after a record is split, for code that already carries markers
+    - The command's Long text says to run handover once per new imprint, passing --to with that imprint's id and that imprint's --region values
+    - The command's Long text says code without markers is brought under Sedum with sedum adopt instead
+    - The command's Long text says to try --dry-run first
+    - The command's Long text mentions docs/SPLITTING.md as a plain path in the text, not as a link, and the command does not read that file, so it works when the file is absent
+  affected_scope:
+    - internal/cli/markers_handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

@@ -2,6 +2,8 @@
 
 Status: design proposal, no code. Written 2026-10-16 for provisio-mgr and Caleb; revised to be language-agnostic with Go as the first adopter.
 
+> **Not for split records.** Adoption is for files that carry no markers. When a record whose code is already grown is split into imprints, use `sedum markers handover` (`docs/SPLITTING.md`). A file that several imprints govern is skipped by `adopt` as `ambiguous_imprint`; adopt it under one record, then hand regions over.
+
 ## Problem
 
 Sedum manages code it grew. A repository with little or no grown code has

@@ -14,6 +14,13 @@ func newMarkersCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "markers",
 		Short: "Work on ownership markers",
+		Long: `Work on the ownership markers that tie each generated region to its record.
+
+  migrate   rewrite v1 markers as v2 markers and write the recordings
+  handover  move region ownership from one record to another
+
+Use handover after a record is split into per-function imprints, so the new
+records own the code that was grown under the old one. See docs/SPLITTING.md.`,
 	}
 	cmd.AddCommand(newMarkersMigrateCommand())
 	cmd.AddCommand(newMarkersHandoverCommand())
