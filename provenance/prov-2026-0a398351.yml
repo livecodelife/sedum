@@ -1,9 +1,9 @@
 id: prov-2026-0a398351
 title: sedum markers migrate rewrites v1 markers to v2 with no model
 type: blueprint
-status: implemented
-version: 3
-reason: State only what the code guarantees
+status: open
+version: 4
+reason: Refresh spec hash after markers_test.go counted the handover subcommand
 created_at: "2026-10-26"
 author: calebcowen@gmail.com
 intent: An existing tree of v1 markers should be rewritten to v2 and given recordings by a command that calls no model and never changes a region's text.
@@ -36,7 +36,7 @@ affected_scope:
   - internal/pipeline/migrate_atomic_test.go
 forbidden_scope: []
 related: []
-sealed_at_sha: 6f75e7005baf95437a2837460405857cd4e2047d
+sealed_at_sha: ""
 associated_specs:
   - path: internal/pipeline/migrate_test.go
     run_command: go test ./internal/pipeline/ -run '^(TestMigrateRewritesTheMarkers|TestMigrateKeeps|TestMigrateReRendering|TestMigratingASecondTime|TestMigrateDryRun|TestMigrateRefusedAndLeft|TestMigrateAddsToAnExisting|TestMigrateReadsNothing|TestMigrateGroups|TestMigrateSorts|TestMigrateReports|TestMigrateRuns|TestMigrateConfigHas|TestMigrateNoteHas|TestMigrateReportHas|TestMigratedRegionHas|TestSplitOpeningLine|TestMigrateContent|TestBuildMigrationRecording)' -count=1
