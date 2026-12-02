@@ -3,11 +3,11 @@
 package cli
 
 // sedum:anchor:imports
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:5c1192ccb7e82651d55d3a2ff8f4369664ef42852499014faa10524b6767b228","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"internal/cli/markers_handover.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:fda978d0c210b46c6fd1af6c8d0daa9aac038da8c72c42d857de46c21999cfff","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:3cabaf21d64c31d9d34710fe15c37e601be287ef0b61e8ce5464f4eb30e9dbcc","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"internal/cli/markers_handover.go","path":"github.com/spf13/cobra"},"kwargs":"sha256:fda978d0c210b46c6fd1af6c8d0daa9aac038da8c72c42d857de46c21999cfff","body":"sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"}
 import "github.com/spf13/cobra"
 
 // /sedum:addImport
-// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:5c1192ccb7e82651d55d3a2ff8f4369664ef42852499014faa10524b6767b228","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"internal/cli/markers_handover.go","path":"github.com/livecodelife/sedum/internal/pipeline"},"kwargs":"sha256:3cdc78435cb7da5a2d8d6ee78cfa73aec0fe69acb28a2346ec05f26c8204acae","body":"sha256:4dfadc322ca3e8f8dc06b68db404b84dcb9cf1254d835d4ed3eedc1206db5fe8"}
+// sedum:addImport {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:3cabaf21d64c31d9d34710fe15c37e601be287ef0b61e8ce5464f4eb30e9dbcc","pkg":"sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f","id":{"file":"internal/cli/markers_handover.go","path":"github.com/livecodelife/sedum/internal/pipeline"},"kwargs":"sha256:3cdc78435cb7da5a2d8d6ee78cfa73aec0fe69acb28a2346ec05f26c8204acae","body":"sha256:4dfadc322ca3e8f8dc06b68db404b84dcb9cf1254d835d4ed3eedc1206db5fe8"}
 import "github.com/livecodelife/sedum/internal/pipeline"
 
 // /sedum:addImport
@@ -21,7 +21,7 @@ import "io"
 // /sedum:addImport
 
 // sedum:anchor:decls
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:5c1192ccb7e82651d55d3a2ff8f4369664ef42852499014faa10524b6767b228","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"internal/cli/markers_handover.go","name":"newMarkersHandoverCommand"},"kwargs":"sha256:2dc5ec1fc1acdf09614de56d593a6e3537002aa1e39b10dea5ee841a90e9fb06","body":"sha256:df0780bdbed76d2b32e4b70a45d227dea6ef423a838eada30d549bc2380be2fa"}
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-5a11cb96","gen":"sha256:3cabaf21d64c31d9d34710fe15c37e601be287ef0b61e8ce5464f4eb30e9dbcc","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"internal/cli/markers_handover.go","name":"newMarkersHandoverCommand"},"kwargs":"sha256:a3ba45e6dae30ff20c46c9178165e6e34646acee5373beeb46b13c9b00ffa3ad","body":"sha256:ddff65f4457d56410f328448655b044905d16eec50493da1284b7c2841cca797"}
 func newMarkersHandoverCommand() *cobra.Command {
 	var (
 		generators string
@@ -36,8 +36,21 @@ func newMarkersHandoverCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "handover",
 		Short: "Hand regions from one record to another",
-		Long:  "Handover moves the ownership of the named regions with no model call. No region's text changes. A region is named as <file>:<name>. Running it twice changes nothing.",
-		Args:  cobra.NoArgs,
+		Long: `Handover moves the ownership of the named regions without regenerating any code.
+No region's text changes.
+A region is named as <file>:<name>.
+Running it twice changes nothing.
+
+Run handover once per new imprint after a record is split.
+--to is given that imprint's id, and --region is given that imprint's region values.
+
+Handover is for code that already carries markers. Code without markers is brought under Sedum with sedum adopt instead.
+
+Try --dry-run first. The splitting steps are described in docs/SPLITTING.md.
+
+Example:
+	sedum markers handover --generators ./generators --records ./provenance --from <old-record> --to <new-record> --region <file>:<name>`,
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			variables, err := parseVars(vars)
 			if err != nil {
@@ -59,15 +72,19 @@ func newMarkersHandoverCommand() *cobra.Command {
 			return printHandover(cmd.OutOrStdout(), report, dryRun)
 		},
 	}
-	cmd.Flags().StringVar(&generators, "generators", "", "generators file")
-	cmd.Flags().StringVar(&records, "records", "", "records file")
-	cmd.Flags().StringVar(&from, "from", "", "record to hand regions from")
-	cmd.Flags().StringVar(&to, "to", "", "record to hand regions to")
-	cmd.Flags().StringArrayVar(&regions, "region", nil, "region as <file>:<name>")
-	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "report the handover without writing")
-	cmd.Flags().StringArrayVar(&vars, "var", nil, "variable as name=value")
-	cmd.Flags().StringVar(&output, "output", defaultOutput, "output path")
-	mustMarkRequired(cmd, "generators", "records", "from", "to", "region")
+	cmd.Flags().StringVar(&generators, "generators", "", "the generators directory")
+	cmd.Flags().StringVar(&records, "records", "", "the provenance records directory")
+	cmd.Flags().StringVar(&from, "from", "", "the record that owns the regions now")
+	cmd.Flags().StringVar(&to, "to", "", "the record that takes them over")
+	cmd.Flags().StringArrayVar(&regions, "region", nil, "a region to hand over, as <file>:<name>, repeatable")
+	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "check and report, write nothing")
+	cmd.Flags().StringArrayVar(&vars, "var", nil, "bind a generator-package variable as name=value, repeatable")
+	cmd.Flags().StringVar(&output, "output", defaultOutput, "the project directory the files are read from and written to")
+	mustMarkRequired(cmd, "generators")
+	mustMarkRequired(cmd, "records")
+	mustMarkRequired(cmd, "from")
+	mustMarkRequired(cmd, "to")
+	mustMarkRequired(cmd, "region")
 	return cmd
 }
 
