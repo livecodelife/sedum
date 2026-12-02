@@ -16,6 +16,7 @@ func newMarkersCommand() *cobra.Command {
 		Short: "Work on ownership markers",
 	}
 	cmd.AddCommand(newMarkersMigrateCommand())
+	cmd.AddCommand(newMarkersHandoverCommand())
 	return cmd
 }
 
