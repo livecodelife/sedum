@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.0
 
 - **`sedum markers handover`** moves region ownership from one record to another after a record is split into per-function imprints, with no model call: it rewrites each named region's marker and moves its recording entry, refuses everything unless a replay of the result is byte-identical, and is a no-op when run twice (livecodelife/sedum#70). Run `sedum markers handover --generators G --records R --from OLD --to NEW --region <file>:<name>...` once per new imprint; use it for grown code (adopt is for unmarked files). See `docs/SPLITTING.md`, the README, `MARKER_V2.md` and `OPEN_QUESTIONS.md` §16. `sedum markers --help`, `sedum markers handover --help`, `sedum adopt --help` and the selection prompt now say when to use it.
 
