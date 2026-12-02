@@ -1,0 +1,51 @@
+id: prov-2026-fa3497af
+version: 7
+content_hash: sha256:24b21f82cedc57b385c6fa5f95e068987e177c054f839b534b2f3ac50cc965ed
+parent_hash: sha256:04de0afaf0a59bf1a32370776b254f575451f5e54a165408fffac04b0fd5fb73
+reason: One requirement per constraint
+author: calebcowen@gmail.com
+created_at: "2026-12-02T16:18:37Z"
+spec_hashes:
+  - sha256:e292e6bfbdf2386b05aab53dd7ab39480daa56c6d726f43016267621297f048a
+content:
+  id: prov-2026-fa3497af
+  title: 'go: internal/cli/markers.go, newMarkersCommand'
+  type: imprint
+  created_at: "2026-10-26"
+  author: calebcowen@gmail.com
+  intent: The newMarkersCommand function builds the markers command group.
+  constraints:
+    - The function lives in the file internal/cli/markers.go, package cli
+    - The file imports the standard library package fmt, as a value, stated once here for every function in the file
+    - The file imports the standard library package io, as a value
+    - The file imports github.com/spf13/cobra, as a value
+    - The file imports github.com/livecodelife/sedum/internal/pipeline, as a value
+    - The function is unexported
+    - The function takes no argument
+    - The function returns a pointer to cobra.Command
+    - The command's Use is markers
+    - The command's Short is Work on ownership markers
+    - The command has exactly two subcommands
+    - 'The subcommands are added in this order: migrate, then handover'
+    - The migrate subcommand is the command that newMarkersMigrateCommand returns
+    - newMarkersMigrateCommand is defined in package cli, in this file
+    - newMarkersMigrateCommand takes no argument
+    - newMarkersMigrateCommand returns a pointer to cobra.Command
+    - The handover subcommand is the command that newMarkersHandoverCommand returns
+    - newMarkersHandoverCommand is defined in package cli, in internal/cli/markers_handover.go
+    - newMarkersHandoverCommand takes no argument
+    - newMarkersHandoverCommand returns a pointer to cobra.Command
+    - The command's Long is a string holding a help text
+    - The Long text describes migrate as rewriting v1 markers as v2 markers
+    - The Long text describes handover as moving region ownership between records
+    - The Long text tells the reader to use handover after a record is split
+    - The Long text contains the plain path docs/SPLITTING.md
+    - The command does not read docs/SPLITTING.md or any other file when run
+  affected_scope:
+    - internal/cli/markers.go
+  implements: prov-2026-0a398351
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_test.go
+  tags:
+    - marker-v2

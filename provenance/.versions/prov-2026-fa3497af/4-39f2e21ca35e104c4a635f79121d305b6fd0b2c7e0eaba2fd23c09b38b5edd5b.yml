@@ -1,0 +1,40 @@
+id: prov-2026-fa3497af
+version: 4
+content_hash: sha256:39f2e21ca35e104c4a635f79121d305b6fd0b2c7e0eaba2fd23c09b38b5edd5b
+parent_hash: sha256:0184f12a2c8bb72a73386c4958b35a071881443edd5508dc0d40eda45af19efe
+reason: Markers group gains a Long help text that tells agents when to use handover
+author: calebcowen@gmail.com
+created_at: "2026-12-02T16:15:52Z"
+spec_hashes:
+  - sha256:e292e6bfbdf2386b05aab53dd7ab39480daa56c6d726f43016267621297f048a
+content:
+  id: prov-2026-fa3497af
+  title: 'go: internal/cli/markers.go, newMarkersCommand'
+  type: imprint
+  created_at: "2026-10-26"
+  author: calebcowen@gmail.com
+  intent: The newMarkersCommand function builds the markers command group.
+  constraints:
+    - The function lives in the new file internal/cli/markers.go, package cli
+    - The file imports, stated once here for every function in the file, the standard library packages fmt and io, github.com/spf13/cobra and github.com/livecodelife/sedum/internal/pipeline, all as values
+    - The function is unexported, takes no argument and returns a pointer to cobra.Command
+    - The command's Use is markers
+    - The command's Short is Work on ownership markers
+    - The command has exactly two subcommands
+    - 'The subcommands are added in this order: migrate, then handover'
+    - The migrate subcommand is the one newMarkersMigrateCommand, defined in this file, returns; it takes no argument and returns a pointer to cobra.Command
+    - The handover subcommand is the one newMarkersHandoverCommand, defined in package cli in internal/cli/markers_handover.go, returns; it takes no argument and returns a pointer to cobra.Command
+    - The command has a Long help text
+    - The Long text names the migrate subcommand and says it rewrites v1 markers as v2 markers
+    - The Long text names the handover subcommand and says it moves region ownership between records
+    - The Long text says to use handover after a record is split into imprints
+    - The Long text points to docs/SPLITTING.md
+  affected_scope:
+    - internal/cli/markers.go
+    - internal/cli/markers_test.go
+  implements: prov-2026-0a398351
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_test.go
+  tags:
+    - marker-v2
