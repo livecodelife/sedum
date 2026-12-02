@@ -1,0 +1,32 @@
+id: prov-2026-12c43671
+version: 3
+content_hash: sha256:667174a08704afe6e2a0c54a7bd8dbab8e1acd64ca4318d48f0dd7a33136aeea
+parent_hash: sha256:e915809f44a03cf3d4d88a675fe2d351405d4daca26e271b0ad3b70e01cf70d4
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:54:35Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-12c43671
+  title: 'go: internal/pipeline/handover.go, HandoverReport'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The HandoverReport type holds what a handover did.
+  constraints:
+    - HandoverReport is an exported struct type in package pipeline
+    - It adds no imports
+    - HandoverReport has the field Moved, a slice of HandoverNote, the regions the handover moved
+    - HandoverReport has the field Unchanged, a slice of HandoverNote, the regions the new record already owned
+    - HandoverReport has the field Files, a slice of strings, the files the handover rewrote
+    - HandoverReport has the field Recordings, a slice of strings, the record ids whose recordings the handover wrote
+    - HandoverNote is a struct type defined in package pipeline, used as the element type of Moved and Unchanged
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

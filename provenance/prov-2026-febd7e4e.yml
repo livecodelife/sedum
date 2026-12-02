@@ -1,0 +1,35 @@
+id: prov-2026-febd7e4e
+title: 'go: internal/pipeline/handover.go, regionNames'
+type: imprint
+status: open
+version: 2
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+created_at: "2026-12-02"
+author: calebcowen@gmail.com
+intent: The regionNames function lists the names a selector may use for a region.
+constraints:
+  - The function is unexported
+  - The function receives an inject.Marker as its only argument
+  - The function returns a slice of strings
+  - 'The function adds no imports: inject comes from the file''s import list, as a type'
+  - inject.Marker is defined in github.com/livecodelife/sedum/internal/inject and has a Kwargs field, a map from string to any
+  - When the marker's Kwargs holds a string under the key name, that string is the first entry of the result
+  - When Kwargs also holds a non-empty string under the key receiver, the receiver, a dot and the name, joined as one string, is added after the name
+  - A receiver is added only when a string name is present
+  - When Kwargs holds a string under the key path, that string is added to the result
+  - When Kwargs holds no string name and no string path, the result is empty (nil)
+  - A value under name, receiver or path that is not a string is ignored
+affected_scope:
+  - internal/pipeline/handover.go
+forbidden_scope: []
+implements: prov-2026-5ae449c1
+implements_version: 3
+related: []
+sealed_at_sha: ""
+associated_specs:
+  - path: internal/cli/markers_handover_test.go
+    run_command: go test ./internal/cli/ -run '^TestHandover' -count=1
+associated_traces: []
+monitors: []
+tags:
+  - marker-v2

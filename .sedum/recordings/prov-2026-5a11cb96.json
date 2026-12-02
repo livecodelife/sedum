@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-5a11cb96",
+      "gen": "sha256:5c1192ccb7e82651d55d3a2ff8f4369664ef42852499014faa10524b6767b228",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/cli/markers_handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "markers_handover",
+            "pkg": "cli"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/cli/markers_handover.go",
+                "path": "github.com/spf13/cobra"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/cli/markers_handover.go",
+                "path": "github.com/livecodelife/sedum/internal/pipeline"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func newMarkersHandoverCommand() *cobra.Command {\n\tvar (\n\t\tgenerators string\n\t\trecords    string\n\t\tfrom       string\n\t\tto         string\n\t\tregions    []string\n\t\tdryRun     bool\n\t\tvars       []string\n\t\toutput     string\n\t)\n\tcmd := \u0026cobra.Command{\n\t\tUse:   \"handover\",\n\t\tShort: \"Hand regions from one record to another\",\n\t\tLong:  \"Handover moves the ownership of the named regions with no model call. No region's text changes. A region is named as \u003cfile\u003e:\u003cname\u003e. Running it twice changes nothing.\",\n\t\tArgs:  cobra.NoArgs,\n\t\tRunE: func(cmd *cobra.Command, args []string) error {\n\t\t\tvariables, err := parseVars(vars)\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\treport, err := pipeline.Handover(pipeline.HandoverConfig{\n\t\t\t\tGenerators: generators,\n\t\t\t\tRecords:    records,\n\t\t\t\tOutput:     output,\n\t\t\t\tFrom:       from,\n\t\t\t\tTo:         to,\n\t\t\t\tRegions:    regions,\n\t\t\t\tVariables:  variables,\n\t\t\t\tDryRun:     dryRun,\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\treturn printHandover(cmd.OutOrStdout(), report, dryRun)\n\t\t},\n\t}\n\tcmd.Flags().StringVar(\u0026generators, \"generators\", \"\", \"generators file\")\n\tcmd.Flags().StringVar(\u0026records, \"records\", \"\", \"records file\")\n\tcmd.Flags().StringVar(\u0026from, \"from\", \"\", \"record to hand regions from\")\n\tcmd.Flags().StringVar(\u0026to, \"to\", \"\", \"record to hand regions to\")\n\tcmd.Flags().StringArrayVar(\u0026regions, \"region\", nil, \"region as \u003cfile\u003e:\u003cname\u003e\")\n\tcmd.Flags().BoolVar(\u0026dryRun, \"dry-run\", false, \"report the handover without writing\")\n\tcmd.Flags().StringArrayVar(\u0026vars, \"var\", nil, \"variable as name=value\")\n\tcmd.Flags().StringVar(\u0026output, \"output\", defaultOutput, \"output path\")\n\tmustMarkRequired(cmd, \"generators\", \"records\", \"from\", \"to\", \"region\")\n\treturn cmd\n}",
+                "file": "internal/cli/markers_handover.go",
+                "name": "newMarkersHandoverCommand"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "github.com/livecodelife/sedum/internal/pipeline"
+          },
+          "kwargs": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "github.com/livecodelife/sedum/internal/pipeline"
+          },
+          "kwargs_hash": "sha256:3cdc78435cb7da5a2d8d6ee78cfa73aec0fe69acb28a2346ec05f26c8204acae",
+          "body": "sha256:4dfadc322ca3e8f8dc06b68db404b84dcb9cf1254d835d4ed3eedc1206db5fe8"
+        },
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "github.com/spf13/cobra"
+          },
+          "kwargs_hash": "sha256:fda978d0c210b46c6fd1af6c8d0daa9aac038da8c72c42d857de46c21999cfff",
+          "body": "sha256:f361c02d0f8e1999cf3fb715393e16310eeec9debd5aaa13936af7617e2b46aa"
+        },
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "name": "newMarkersHandoverCommand"
+          },
+          "kwargs": {
+            "code": "func newMarkersHandoverCommand() *cobra.Command {\n\tvar (\n\t\tgenerators string\n\t\trecords    string\n\t\tfrom       string\n\t\tto         string\n\t\tregions    []string\n\t\tdryRun     bool\n\t\tvars       []string\n\t\toutput     string\n\t)\n\tcmd := \u0026cobra.Command{\n\t\tUse:   \"handover\",\n\t\tShort: \"Hand regions from one record to another\",\n\t\tLong:  \"Handover moves the ownership of the named regions with no model call. No region's text changes. A region is named as \u003cfile\u003e:\u003cname\u003e. Running it twice changes nothing.\",\n\t\tArgs:  cobra.NoArgs,\n\t\tRunE: func(cmd *cobra.Command, args []string) error {\n\t\t\tvariables, err := parseVars(vars)\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\treport, err := pipeline.Handover(pipeline.HandoverConfig{\n\t\t\t\tGenerators: generators,\n\t\t\t\tRecords:    records,\n\t\t\t\tOutput:     output,\n\t\t\t\tFrom:       from,\n\t\t\t\tTo:         to,\n\t\t\t\tRegions:    regions,\n\t\t\t\tVariables:  variables,\n\t\t\t\tDryRun:     dryRun,\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\treturn printHandover(cmd.OutOrStdout(), report, dryRun)\n\t\t},\n\t}\n\tcmd.Flags().StringVar(\u0026generators, \"generators\", \"\", \"generators file\")\n\tcmd.Flags().StringVar(\u0026records, \"records\", \"\", \"records file\")\n\tcmd.Flags().StringVar(\u0026from, \"from\", \"\", \"record to hand regions from\")\n\tcmd.Flags().StringVar(\u0026to, \"to\", \"\", \"record to hand regions to\")\n\tcmd.Flags().StringArrayVar(\u0026regions, \"region\", nil, \"region as \u003cfile\u003e:\u003cname\u003e\")\n\tcmd.Flags().BoolVar(\u0026dryRun, \"dry-run\", false, \"report the handover without writing\")\n\tcmd.Flags().StringArrayVar(\u0026vars, \"var\", nil, \"variable as name=value\")\n\tcmd.Flags().StringVar(\u0026output, \"output\", defaultOutput, \"output path\")\n\tmustMarkRequired(cmd, \"generators\", \"records\", \"from\", \"to\", \"region\")\n\treturn cmd\n}",
+            "file": "internal/cli/markers_handover.go",
+            "name": "newMarkersHandoverCommand"
+          },
+          "kwargs_hash": "sha256:2dc5ec1fc1acdf09614de56d593a6e3537002aa1e39b10dea5ee841a90e9fb06",
+          "body": "sha256:df0780bdbed76d2b32e4b70a45d227dea6ef423a838eada30d549bc2380be2fa"
+        }
+      ]
+    }
+  ]
+}

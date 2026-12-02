@@ -1,0 +1,29 @@
+id: prov-2026-8210461f
+version: 2
+content_hash: sha256:a4c595425b67064e7970640beb2a687613cadeb4a73bd814b1c6aa49d3a5a261
+parent_hash: sha256:dd040e13dd9ebe2ec8ca4834d516e5de5b58f4aff6a4a433046abf1c3322cda0
+reason: Refresh spec hash after markers_test.go counted the handover subcommand
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:47:15Z"
+spec_hashes:
+  - sha256:e292e6bfbdf2386b05aab53dd7ab39480daa56c6d726f43016267621297f048a
+content:
+  id: prov-2026-8210461f
+  title: 'go: internal/cli/root.go, NewRootCommand'
+  type: imprint
+  created_at: "2026-10-26"
+  author: calebcowen@gmail.com
+  intent: The NewRootCommand function registers the markers command on the root command.
+  constraints:
+    - The function lives in internal/cli/root.go, package cli, and adds no imports
+    - The function adds to the root command the command that newMarkersCommand, defined in internal/cli/markers.go, which takes no argument and returns a pointer to cobra.Command, returns
+    - The markers command is added in the same AddCommand call as the other subcommands, directly after the command newRegionsCommand returns
+  affected_scope:
+    - internal/cli/root.go
+    - internal/cli/markers_test.go
+  implements: prov-2026-0a398351
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_test.go
+  tags:
+    - marker-v2

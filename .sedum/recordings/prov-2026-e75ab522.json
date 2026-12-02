@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-e75ab522",
+      "gen": "sha256:b7d3fb4be9b8d1d84d13a6ee54b9ea99859db272e0a900ca2b1553d968c86332",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/cli/markers_handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "markers_handover",
+            "pkg": "cli"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func printHandover(w io.Writer, r *pipeline.HandoverReport, dryRun bool) error {\n\tverb := \"handed over\"\n\tif dryRun {\n\t\tverb = \"would hand over\"\n\t\tfmt.Fprintln(w, \"dry run: nothing is written\")\n\t}\n\tfor _, n := range r.Moved {\n\t\tfmt.Fprintf(w, \"%s %s:%s  %s\\n\", verb, n.Path, n.Name, label(n.Action, n.Variant))\n\t}\n\tfor _, n := range r.Unchanged {\n\t\tfmt.Fprintf(w, \"left %s:%s  %s: %s\\n\", n.Path, n.Name, label(n.Action, n.Variant), n.Why)\n\t}\n\tfmt.Fprintf(w, \"%d regions %s, %d already owned, %d files, %d recordings\\n\", len(r.Moved), verb, len(r.Unchanged), len(r.Files), len(r.Recordings))\n\treturn nil\n}",
+                "file": "internal/cli/markers_handover.go",
+                "name": "printHandover"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/cli/markers_handover.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/cli/markers_handover.go",
+                "path": "io"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:c057b38f5aa85e8ebe27865c8fa9e9996090a39a91ad737c0a91560d1e9534b9",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "io"
+          },
+          "kwargs": {
+            "file": "internal/cli/markers_handover.go",
+            "path": "io"
+          },
+          "kwargs_hash": "sha256:f14907d20d0bff55d1867f646252495fd9152d833bd40e6266a5fd3b7286f241",
+          "body": "sha256:ef8e8abf4ef5ee40a19dc85b49bf09c5df1fe32abfe834e0ab4c2175baf80ddf"
+        },
+        {
+          "path": "internal/cli/markers_handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/cli/markers_handover.go",
+            "name": "printHandover"
+          },
+          "kwargs": {
+            "code": "func printHandover(w io.Writer, r *pipeline.HandoverReport, dryRun bool) error {\n\tverb := \"handed over\"\n\tif dryRun {\n\t\tverb = \"would hand over\"\n\t\tfmt.Fprintln(w, \"dry run: nothing is written\")\n\t}\n\tfor _, n := range r.Moved {\n\t\tfmt.Fprintf(w, \"%s %s:%s  %s\\n\", verb, n.Path, n.Name, label(n.Action, n.Variant))\n\t}\n\tfor _, n := range r.Unchanged {\n\t\tfmt.Fprintf(w, \"left %s:%s  %s: %s\\n\", n.Path, n.Name, label(n.Action, n.Variant), n.Why)\n\t}\n\tfmt.Fprintf(w, \"%d regions %s, %d already owned, %d files, %d recordings\\n\", len(r.Moved), verb, len(r.Unchanged), len(r.Files), len(r.Recordings))\n\treturn nil\n}",
+            "file": "internal/cli/markers_handover.go",
+            "name": "printHandover"
+          },
+          "kwargs_hash": "sha256:dfe5c80b2845a645c4177508eb013f2ba978a60722db5cb79c90231b8029020b",
+          "body": "sha256:e371fc7faa3b6f03e6f0f7fff0ac523e5f39e51520ac2094ec1f62d46b065c0a"
+        }
+      ]
+    }
+  ]
+}

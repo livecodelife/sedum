@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-f0780a30",
+      "gen": "sha256:a56c05543337a9275b564938c67b7c9f0e1a03c451e820326ef4d7f561a953b6",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "errors"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "io/fs"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func Handover(cfg HandoverConfig) (*HandoverReport, error) {\n\tif cfg.From == \"\" || cfg.To == \"\" {\n\t\treturn nil, errors.New(\"handover needs --from and --to\")\n\t}\n\tif cfg.From == cfg.To {\n\t\treturn nil, errors.New(\"--from and --to name the same record\")\n\t}\n\tif len(cfg.Regions) == 0 {\n\t\treturn nil, errors.New(\"handover needs at least one --region\")\n\t}\n\tset, findings, err := genpkg.Load(cfg.Generators, genpkg.Options{})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar bad []string\n\tfor _, f := range findings {\n\t\tif f.Kind == genpkg.KindError {\n\t\t\tbad = append(bad, \"  \"+f.String())\n\t\t}\n\t}\n\tif len(bad) \u003e 0 {\n\t\treturn nil, errors.New(\"generator packages did not load:\\n\" + strings.Join(bad, \"\\n\"))\n\t}\n\trecs, _, err := record.Load(cfg.Records, record.Options{})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\towners := ownersOf(recs)\n\trec, ok := recs.Lookup(cfg.To)\n\tif !ok {\n\t\treturn nil, fmt.Errorf(\"record %s is not in the records directory or is deprecated\", cfg.To)\n\t}\n\toldID := inject.Canonical(owners, cfg.From)\n\tmoves, report, err := handoverSelect(cfg, set, owners, rec, oldID)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif len(moves) == 0 {\n\t\treturn report, nil\n\t}\n\trecDir := filepath.Join(cfg.Output, \".sedum\", \"recordings\")\n\toldRecording, err := recording.ReadRecord(recDir, oldID)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"recording of %s: %w\", oldID, err)\n\t}\n\tnewRecording, err := recording.ReadRecord(recDir, rec.ID)\n\tswitch {\n\tcase errors.Is(err, fs.ErrNotExist):\n\t\tnewRecording = recording.Recording{\n\t\t\tSedumVersion: recording.Version,\n\t\t\tPackages:     map[string]recording.Package{},\n\t\t\tVariables:    oldRecording.Variables,\n\t\t\tRecords: []recording.Record{{\n\t\t\t\tRecordID:  rec.ID,\n\t\t\t\tCreatedAt: rec.CreatedAt,\n\t\t\t}},\n\t\t}\n\tcase err != nil:\n\t\treturn nil, fmt.Errorf(\"recording of %s: %w\", rec.ID, err)\n\t}\n\tnewRecording.Records[0].Gen = rec.Gen\n\tif newRecording.Records[0].CreatedAt == \"\" {\n\t\tnewRecording.Records[0].CreatedAt = rec.CreatedAt\n\t}\n\tsort.SliceStable(moves, func(i, j int) bool {\n\t\tif moves[i].path != moves[j].path {\n\t\t\treturn moves[i].path \u003c moves[j].path\n\t\t}\n\t\treturn moves[i].region.Start \u003c moves[j].region.Start\n\t})\n\tfor _, mv := range moves {\n\t\tif err := moveRecordingEntry(\u0026oldRecording.Records[0], \u0026newRecording.Records[0], \u0026oldRecording, \u0026newRecording, mv); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t}\n\tfiles, err := rewriteHandoverMarkers(moves, rec.ID, rec.Gen)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif err := verifyHandover(cfg, files, oldRecording, newRecording); err != nil {\n\t\treturn nil, err\n\t}\n\tvar paths []string\n\tfor p := range files {\n\t\tpaths = append(paths, p)\n\t}\n\tsort.Strings(paths)\n\treport.Files = paths\n\treport.Recordings = []string{oldID, rec.ID}\n\tif cfg.DryRun {\n\t\treturn report, nil\n\t}\n\tif err := writeHandover(cfg.Output, paths, files, oldRecording, newRecording); err != nil {\n\t\treturn nil, err\n\t}\n\treturn report, nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "Handover"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "errors"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "errors"
+          },
+          "kwargs_hash": "sha256:3746fc58d900c5bdbf657e25d442e4cb7b808628fe7f4073a429fcf3545b9e5f",
+          "body": "sha256:2b718237ba0a56467c8fd494cc131e942ef410e6228c03b644d70476c71862dc"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "io/fs"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "io/fs"
+          },
+          "kwargs_hash": "sha256:d467967bd7f57d3381d1e21fa95c0aa7c928b67337df472cab902dbff2e93078",
+          "body": "sha256:80f0597eb523a3ace402ac68fefdf64bf00074dda5ec249d04e8f1e525952547"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "Handover"
+          },
+          "kwargs": {
+            "code": "func Handover(cfg HandoverConfig) (*HandoverReport, error) {\n\tif cfg.From == \"\" || cfg.To == \"\" {\n\t\treturn nil, errors.New(\"handover needs --from and --to\")\n\t}\n\tif cfg.From == cfg.To {\n\t\treturn nil, errors.New(\"--from and --to name the same record\")\n\t}\n\tif len(cfg.Regions) == 0 {\n\t\treturn nil, errors.New(\"handover needs at least one --region\")\n\t}\n\tset, findings, err := genpkg.Load(cfg.Generators, genpkg.Options{})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar bad []string\n\tfor _, f := range findings {\n\t\tif f.Kind == genpkg.KindError {\n\t\t\tbad = append(bad, \"  \"+f.String())\n\t\t}\n\t}\n\tif len(bad) \u003e 0 {\n\t\treturn nil, errors.New(\"generator packages did not load:\\n\" + strings.Join(bad, \"\\n\"))\n\t}\n\trecs, _, err := record.Load(cfg.Records, record.Options{})\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\towners := ownersOf(recs)\n\trec, ok := recs.Lookup(cfg.To)\n\tif !ok {\n\t\treturn nil, fmt.Errorf(\"record %s is not in the records directory or is deprecated\", cfg.To)\n\t}\n\toldID := inject.Canonical(owners, cfg.From)\n\tmoves, report, err := handoverSelect(cfg, set, owners, rec, oldID)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif len(moves) == 0 {\n\t\treturn report, nil\n\t}\n\trecDir := filepath.Join(cfg.Output, \".sedum\", \"recordings\")\n\toldRecording, err := recording.ReadRecord(recDir, oldID)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"recording of %s: %w\", oldID, err)\n\t}\n\tnewRecording, err := recording.ReadRecord(recDir, rec.ID)\n\tswitch {\n\tcase errors.Is(err, fs.ErrNotExist):\n\t\tnewRecording = recording.Recording{\n\t\t\tSedumVersion: recording.Version,\n\t\t\tPackages:     map[string]recording.Package{},\n\t\t\tVariables:    oldRecording.Variables,\n\t\t\tRecords: []recording.Record{{\n\t\t\t\tRecordID:  rec.ID,\n\t\t\t\tCreatedAt: rec.CreatedAt,\n\t\t\t}},\n\t\t}\n\tcase err != nil:\n\t\treturn nil, fmt.Errorf(\"recording of %s: %w\", rec.ID, err)\n\t}\n\tnewRecording.Records[0].Gen = rec.Gen\n\tif newRecording.Records[0].CreatedAt == \"\" {\n\t\tnewRecording.Records[0].CreatedAt = rec.CreatedAt\n\t}\n\tsort.SliceStable(moves, func(i, j int) bool {\n\t\tif moves[i].path != moves[j].path {\n\t\t\treturn moves[i].path \u003c moves[j].path\n\t\t}\n\t\treturn moves[i].region.Start \u003c moves[j].region.Start\n\t})\n\tfor _, mv := range moves {\n\t\tif err := moveRecordingEntry(\u0026oldRecording.Records[0], \u0026newRecording.Records[0], \u0026oldRecording, \u0026newRecording, mv); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t}\n\tfiles, err := rewriteHandoverMarkers(moves, rec.ID, rec.Gen)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif err := verifyHandover(cfg, files, oldRecording, newRecording); err != nil {\n\t\treturn nil, err\n\t}\n\tvar paths []string\n\tfor p := range files {\n\t\tpaths = append(paths, p)\n\t}\n\tsort.Strings(paths)\n\treport.Files = paths\n\treport.Recordings = []string{oldID, rec.ID}\n\tif cfg.DryRun {\n\t\treturn report, nil\n\t}\n\tif err := writeHandover(cfg.Output, paths, files, oldRecording, newRecording); err != nil {\n\t\treturn nil, err\n\t}\n\treturn report, nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "Handover"
+          },
+          "kwargs_hash": "sha256:ec6e459167d55ff1235ea71fd17a0e4e4b7e3b6bc056ffb19c659f40701e1ce8",
+          "body": "sha256:a59f061c2368defd6f7d7d4a8604777e7073633b10d01311d77f6e4713e76028"
+        }
+      ]
+    }
+  ]
+}

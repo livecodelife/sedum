@@ -1,0 +1,58 @@
+id: prov-2026-5ae449c1
+version: 2
+content_hash: sha256:a6e81266aefdfd41b33c7e9431c8dc76ccb87eaa3b768e1754a205e062e3c887
+parent_hash: sha256:5592caa120dc083998d12fa0cbc798917501879a3347fd5e0fa0035ef4cc7316
+reason: Drop history phrase and duplicate flags constraint
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:51:19Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-5ae449c1
+  title: sedum markers handover moves region ownership between records with no model
+  type: blueprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: Ownership of named regions should move from one record to another by a command that calls no model and never changes a region's text.
+  constraints:
+    - sedum markers handover moves the ownership of the named regions from the record given by --from to the record given by --to
+    - A region is named by a selector of the form <file>:<name>
+    - A selector's name may be the id's name
+    - A selector's name may be Receiver.Method for a method
+    - A selector's name may be an import path
+    - sedum markers handover calls no model
+    - A region's text is never changed by a handover
+    - A moved region's marker names the new record
+    - A moved region's marker carries the new record's current gen
+    - The region's recording entry moves from the old record's recording to the new record's recording
+    - The invocation that produced the region moves from the old record's recording to the new record's recording
+    - The new record's recording is created when it does not exist
+    - A handover is refused unless every named region's text still matches its body hash
+    - A handover is refused unless the new record authorizes the region's file
+    - A handover is refused unless the new record's forbidden scope leaves the region's file alone
+    - A handover is refused unless the old record's recording has exactly one invocation producing the region
+    - A handover is refused unless the old record's recording has an entry for the region whose kwargs hash and body hash match the marker
+    - A region the new record already owns is reported as unchanged
+    - A region the new record already owns is left alone
+    - Running a handover a second time changes nothing
+    - A handover is refused unless a replay of the two resulting recordings into a temporary copy reproduces every touched file byte for byte
+    - When a replacement for a rewritten file cannot be staged, the handover changes nothing
+    - sedum markers handover --dry-run verifies and reports
+    - sedum markers handover --dry-run writes nothing
+    - After a handover the tree replays from its recordings
+    - After a handover grow --check reports the tree clean
+    - A refused handover returns a non-nil error
+    - A refused handover writes nothing
+    - A refused handover makes the command exit with a non-zero status
+    - The markers command has a handover subcommand
+    - A handover is refused unless every named region is a v2 region owned by the old record
+    - A refused handover's error message names the region selector
+    - A refused handover's error message names the reason for the refusal
+  affected_scope:
+    - internal/pipeline/handover.go
+    - internal/cli/markers_handover.go
+    - internal/cli/markers_handover_test.go
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

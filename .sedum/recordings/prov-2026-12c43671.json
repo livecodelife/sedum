@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-12c43671",
+      "gen": "sha256:4f43d6ed591a85a66c1c75b8d23435cab9f3ff318ceda569bd472b5801d67dc6",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type HandoverReport struct {\n\tMoved      []HandoverNote\n\tUnchanged  []HandoverNote\n\tFiles      []string\n\tRecordings []string\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "HandoverReport"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverReport"
+          },
+          "kwargs": {
+            "code": "type HandoverReport struct {\n\tMoved      []HandoverNote\n\tUnchanged  []HandoverNote\n\tFiles      []string\n\tRecordings []string\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverReport"
+          },
+          "kwargs_hash": "sha256:c4a269a3fc634fdcfb11572a552e60f2c541c62adc6d15d2723802a0c8fe4d07",
+          "body": "sha256:967e66f1cf8e08f0cc826265a397c7a5e3198302f2494f0afca574afdb142401"
+        }
+      ]
+    }
+  ]
+}

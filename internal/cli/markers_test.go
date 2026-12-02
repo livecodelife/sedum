@@ -107,11 +107,15 @@ func TestMarkersCommand(t *testing.T) {
 	}
 
 	subs := cmd.Commands()
-	if len(subs) != 1 {
-		t.Fatalf("markers has %d subcommands, want exactly migrate", len(subs))
+	if len(subs) != 2 {
+		t.Fatalf("markers has %d subcommands, want migrate and handover", len(subs))
 	}
-	if subs[0].Name() != "migrate" || subs[0].Use != "migrate" {
-		t.Errorf("subcommand = %q (Use %q), want migrate", subs[0].Name(), subs[0].Use)
+	names := map[string]bool{}
+	for _, c := range subs {
+		names[c.Name()] = c.Use == c.Name()
+	}
+	if !names["migrate"] || !names["handover"] {
+		t.Errorf("subcommands = %v, want migrate and handover", names)
 	}
 }
 

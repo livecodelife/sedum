@@ -1,0 +1,87 @@
+id: prov-2026-f0780a30
+version: 4
+content_hash: sha256:c0155a8efc0f190cea69c54fede45a5e4036e069606c8ee5cd22f5fb09de3716
+parent_hash: sha256:cc9112f94f92ac1112258f817f5af5721ea802684b255499e65cc46b94649e4f
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:54:40Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-f0780a30
+  title: 'go: internal/pipeline/handover.go, Handover'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The Handover function moves the ownership of named regions from one record to another without a model.
+  constraints:
+    - The function is exported
+    - The function receives one HandoverConfig by value
+    - The function returns a pointer to HandoverReport and an error, in that order
+    - 'The function adds no imports: errors, fmt, io/fs, path/filepath, sort, strings, genpkg, inject, record and recording come from the file''s import list, all as values'
+    - It fails with the error text handover needs --from and --to when From is empty
+    - It fails with the same error text when To is empty
+    - It fails with the error text --from and --to name the same record when From equals To
+    - It fails with the error text handover needs at least one --region when Regions is empty
+    - Those three checks run before anything is loaded
+    - It loads the generator packages with genpkg.Load, defined in github.com/livecodelife/sedum/internal/genpkg, which receives the generators directory string and a genpkg.Options value with no field set, and returns a pointer to genpkg.Set, a list of findings and an error
+    - An error from genpkg.Load is returned as it is
+    - Each finding has a Kind and a String method returning a string; genpkg.KindError is the Kind of an error finding
+    - When any finding has Kind genpkg.KindError it fails with the text generator packages did not load, a colon and a newline, followed by one line per such finding, joined by newlines
+    - Each such line is two spaces followed by the finding's String result
+    - It loads the records with record.Load, defined in github.com/livecodelife/sedum/internal/record, which receives the records directory string and a record.Options value with no field set, and returns a pointer to record.Set, a second value it ignores and an error
+    - An error from record.Load is returned as it is
+    - The owners map is the result of ownersOf, defined in package pipeline, which receives the pointer to record.Set and returns a map from string to inject.Owner
+    - The new record is found with the record set's Lookup method, which receives the id string and returns a pointer to record.Record and a bool
+    - When the new record is not found it fails with an error whose text is record, a space, the To value, a space and is not in the records directory or is deprecated
+    - The old record's id is the string returned by inject.Canonical, defined in github.com/livecodelife/sedum/internal/inject, which receives the owners map and the From value
+    - The regions are chosen by handoverSelect, defined in package pipeline
+    - handoverSelect receives, in order, the config, the packages set, the owners map, the new record's pointer, and the old record's id string, and returns a slice of handoverMove, a pointer to HandoverReport and an error
+    - An error from handoverSelect is returned as it is
+    - When no region is to be moved, it returns the report from handoverSelect
+    - When no region is to be moved, it reads and writes no recording
+    - The recordings directory is the directory .sedum/recordings under the config's Output
+    - The old record's recording is read with recording.ReadRecord, defined in github.com/livecodelife/sedum/internal/recording, which receives the directory string and a record id string and returns a recording.Recording and an error
+    - A failure reading the old record's recording is returned as an error whose text is the recording of, a space, the old id, a colon, a space and the read error, wrapping it
+    - The new record's recording is read with recording.ReadRecord in the same way
+    - When reading the new record's recording fails with an error that is fs.ErrNotExist, a new recording.Recording is made
+    - The new recording has SedumVersion set to recording.Version
+    - The new recording has an empty, non-nil Packages map
+    - The new recording has the Variables of the old recording
+    - The new recording has one recording.Record whose RecordID is the new record's id and whose CreatedAt is the new record's CreatedAt
+    - Any other error reading the new record's recording is returned as it is
+    - Each recording is worked on through the first entry of its Records
+    - The new recording's first record has its Gen set to the new record's Gen
+    - When the new recording's first record has an empty CreatedAt, it is set to the new record's CreatedAt
+    - The moves are sorted, stably, by file path
+    - The moves of one file are sorted by the region's Start offset
+    - Each move is applied with moveRecordingEntry, defined in package pipeline, in sorted order
+    - moveRecordingEntry receives, in order, the old record's pointer to recording.Record, the new one's pointer to recording.Record, a pointer to the old recording.Recording, a pointer to the new recording.Recording and a handoverMove, and returns an error
+    - An error from moveRecordingEntry is returned as it is
+    - The rewritten files are the map returned by rewriteHandoverMarkers, defined in package pipeline
+    - rewriteHandoverMarkers receives the sorted moves, the new record's id string and the new record's gen string, and returns a map from file path string to file text string and an error
+    - An error from rewriteHandoverMarkers is returned as it is
+    - The handover is checked by verifyHandover, defined in package pipeline
+    - verifyHandover receives the config, the map of rewritten files, and the old and new recording.Recording values, in that order, and returns an error
+    - An error from verifyHandover is returned as it is
+    - The report's Files is the sorted paths of the rewritten files
+    - The report's Recordings is the old record's id followed by the new record's id
+    - With DryRun set it returns the report after the check and writes nothing
+    - Without DryRun it writes with writeHandover, defined in package pipeline
+    - writeHandover receives the output directory string, the sorted file path slice, the map of rewritten files, and the old and new recording.Recording values, and returns an error
+    - An error from writeHandover is returned as it is
+    - Every error return has a nil report
+    - No model is called
+    - No region's text is changed
+    - recording.Version is a string constant
+    - recording.Recording has the string field SedumVersion, the map field Packages from string to recording.Package and the slice field Records of recording.Record
+    - recording.Record has the string fields RecordID, Gen and CreatedAt
+    - record.Record has the string fields ID, Gen and CreatedAt
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 2
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

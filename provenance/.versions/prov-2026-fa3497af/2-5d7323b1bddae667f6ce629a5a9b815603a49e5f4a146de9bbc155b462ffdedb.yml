@@ -1,0 +1,32 @@
+id: prov-2026-fa3497af
+version: 2
+content_hash: sha256:5d7323b1bddae667f6ce629a5a9b815603a49e5f4a146de9bbc155b462ffdedb
+parent_hash: sha256:799c2a2bb5f810b0ae7715faa704fbf520adf2a5e6b7ff552246347da0858468
+reason: The markers command registers the handover subcommand beside migrate
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:44:54Z"
+spec_hashes:
+  - sha256:41e5c3559dfb97ddaa52dd7bb3cd3b5f5b31bae93b279551ec831016e998a36b
+content:
+  id: prov-2026-fa3497af
+  title: 'go: internal/cli/markers.go, newMarkersCommand'
+  type: imprint
+  created_at: "2026-10-26"
+  author: calebcowen@gmail.com
+  intent: The newMarkersCommand function builds the markers command group.
+  constraints:
+    - The function lives in the new file internal/cli/markers.go, package cli
+    - The file imports, stated once here for every function in the file, the standard library packages fmt and io, github.com/spf13/cobra and github.com/livecodelife/sedum/internal/pipeline, all as values
+    - The function is unexported, takes no argument and returns a pointer to cobra.Command
+    - The command's Use is markers
+    - The command's Short is Work on ownership markers
+    - 'The command has exactly two subcommands, in this order: the one that newMarkersMigrateCommand, defined in this file, returns, and the one that newMarkersHandoverCommand, defined in package cli in internal/cli/markers_handover.go, returns; each takes no argument and returns a pointer to cobra.Command'
+  affected_scope:
+    - internal/cli/markers.go
+    - internal/cli/markers_test.go
+  implements: prov-2026-0a398351
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_test.go
+  tags:
+    - marker-v2

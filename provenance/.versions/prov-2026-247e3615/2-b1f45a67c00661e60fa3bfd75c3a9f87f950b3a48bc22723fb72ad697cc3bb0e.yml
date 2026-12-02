@@ -1,0 +1,36 @@
+id: prov-2026-247e3615
+version: 2
+content_hash: sha256:b1f45a67c00661e60fa3bfd75c3a9f87f950b3a48bc22723fb72ad697cc3bb0e
+parent_hash: sha256:3ba68724a119c9282e64db5e362db4e778498895afa63aed89220a848f6c794d
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:54:36Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-247e3615
+  title: 'go: internal/pipeline/handover.go, HandoverConfig'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The HandoverConfig type holds what a region handover reads.
+  constraints:
+    - The file internal/pipeline/handover.go is in package pipeline
+    - The file imports, stated once here for every record in the file, the standard library packages errors, fmt, io/fs, os, path, path/filepath, reflect, sort and strings, all as values
+    - The file imports github.com/livecodelife/sedum/internal/genpkg, as a value
+    - The file imports github.com/livecodelife/sedum/internal/inject, as a value
+    - The file imports github.com/livecodelife/sedum/internal/record, as a value
+    - The file imports github.com/livecodelife/sedum/internal/recording, as a value
+    - HandoverConfig is an exported struct type
+    - HandoverConfig has the string fields Generators, Records, Output, From and To
+    - HandoverConfig has the field Regions, a slice of strings, each a selector of the form <file>:<name>
+    - HandoverConfig has the field Variables, a map from string to string
+    - HandoverConfig has the field DryRun, a bool
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

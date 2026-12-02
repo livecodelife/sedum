@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-247e3615",
+      "gen": "sha256:0f862a71a5581500284a0b965c9e1849f2693c800a6f8b0a82097f428855599c",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type HandoverConfig struct {\n\tGenerators string\n\tRecords    string\n\tOutput     string\n\tFrom       string\n\tTo         string\n\tRegions    []string\n\tVariables  map[string]string\n\tDryRun     bool\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "HandoverConfig"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverConfig"
+          },
+          "kwargs": {
+            "code": "type HandoverConfig struct {\n\tGenerators string\n\tRecords    string\n\tOutput     string\n\tFrom       string\n\tTo         string\n\tRegions    []string\n\tVariables  map[string]string\n\tDryRun     bool\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverConfig"
+          },
+          "kwargs_hash": "sha256:d310dd4a4d4bb27f51d8358ce41c3db483e7c96ece15b274be5e374061a55e0a",
+          "body": "sha256:a6907b52d9d360a2dbde4aa5fd590549059e6673adb58fa657f19fba561fff25"
+        }
+      ]
+    }
+  ]
+}

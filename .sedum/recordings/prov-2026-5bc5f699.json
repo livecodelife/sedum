@@ -1,0 +1,159 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-5bc5f699",
+      "gen": "sha256:513bb64e232bcebe31d0ea361c716ded882fce04486692fba075029549c1b054",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func parseHandoverSelector(sel string) (string, string, error) {\n\ti := strings.Index(sel, \":\")\n\tif i \u003c 0 {\n\t\treturn \"\", \"\", fmt.Errorf(\"region %q is not \u003cfile\u003e:\u003cname\u003e\", sel)\n\t}\n\tfile := filepath.ToSlash(sel[:i])\n\tname := sel[i+1:]\n\tif file == \"\" || name == \"\" {\n\t\treturn \"\", \"\", fmt.Errorf(\"region %q is not \u003cfile\u003e:\u003cname\u003e\", sel)\n\t}\n\treturn path.Clean(file), name, nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "parseHandoverSelector"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "fmt"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "path"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "path/filepath"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "strings"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "fmt"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "fmt"
+          },
+          "kwargs_hash": "sha256:06c5542d35985d1783dd5dc5326d11533d22df6f74da753eb9f60cefe66c2567",
+          "body": "sha256:bcbac51883cbf8064e9196b371cb880cee429866652447ad557533d817857609"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "path"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "path"
+          },
+          "kwargs_hash": "sha256:57620bec654fc3e76959b4cff0225618d9f50facf75a4923116aa53f4ee90493",
+          "body": "sha256:c8c46e2b4136d27afcfddd73e765db239e056b6cba04d989689431e735645f13"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "path/filepath"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "path/filepath"
+          },
+          "kwargs_hash": "sha256:9877ff7638d17495825283ee82598a2a09ed0d1e16f6a616656dfb944e1123d4",
+          "body": "sha256:a6d196b558491e646be93f56a321f339068c64c76aa9d49bb18046e7f9c777a1"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "strings"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "strings"
+          },
+          "kwargs_hash": "sha256:59d38a0f79215f4d6b54a299080104e089ddcacdc4a2eb293c78b0d1a7759ca0",
+          "body": "sha256:a9af3c0bc4bf9342df9d7e89a324523fdba7941a9ca4190270e68ff3c4a25ea6"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "parseHandoverSelector"
+          },
+          "kwargs": {
+            "code": "func parseHandoverSelector(sel string) (string, string, error) {\n\ti := strings.Index(sel, \":\")\n\tif i \u003c 0 {\n\t\treturn \"\", \"\", fmt.Errorf(\"region %q is not \u003cfile\u003e:\u003cname\u003e\", sel)\n\t}\n\tfile := filepath.ToSlash(sel[:i])\n\tname := sel[i+1:]\n\tif file == \"\" || name == \"\" {\n\t\treturn \"\", \"\", fmt.Errorf(\"region %q is not \u003cfile\u003e:\u003cname\u003e\", sel)\n\t}\n\treturn path.Clean(file), name, nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "parseHandoverSelector"
+          },
+          "kwargs_hash": "sha256:39c97ff8c4655fdd1b2e1e6a701c985f118b1e8eaa8e43a083fcb924253a4b83",
+          "body": "sha256:d5a1296f7a8e2a68f06c97efa0aaf940aa7a942175e24ef77e1a80236bb87a06"
+        }
+      ]
+    }
+  ]
+}

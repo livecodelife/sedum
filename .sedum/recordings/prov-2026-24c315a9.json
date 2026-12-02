@@ -1,0 +1,111 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-24c315a9",
+      "gen": "sha256:f7a04632585e73dbef92b40fd39ac6b8a39c21336c79565080a3edf470e75eed",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type handoverMove struct {\n\tpath    string\n\tpkg     *genpkg.Package\n\tregion  inject.Region\n\tname    string\n\tcontent string\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "handoverMove"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "github.com/livecodelife/sedum/internal/genpkg"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "github.com/livecodelife/sedum/internal/inject"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/genpkg"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/genpkg"
+          },
+          "kwargs_hash": "sha256:ba7d5d4d77b952a31d68f81924d5104dbf67d673b4823d1665f7f42f20b7f122",
+          "body": "sha256:5b4c7dbee430534527d893269527d915be58accc7a8330a8c104c2014153525d"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/inject"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/inject"
+          },
+          "kwargs_hash": "sha256:b38fb3f5717e37577871ff33bea84ade63a1a28d2e6d0b2e0c398df149eef9a0",
+          "body": "sha256:c32cfeba25229dcfd3a66390c7c5b1c1c3cb162181c8360a4df0ff1bdfad701f"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "handoverMove"
+          },
+          "kwargs": {
+            "code": "type handoverMove struct {\n\tpath    string\n\tpkg     *genpkg.Package\n\tregion  inject.Region\n\tname    string\n\tcontent string\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "handoverMove"
+          },
+          "kwargs_hash": "sha256:e19933a7d719bff5d8428f4894f1a7c312268afdfcfb7fa7922bc5357fa6c791",
+          "body": "sha256:112e6e1de6c51595bade7da4f891f3609df4d573f59b07e846e272f439e896f0"
+        }
+      ]
+    }
+  ]
+}

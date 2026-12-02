@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-3990a405",
+      "gen": "sha256:021bc38cb516457f1ea14ea6bb05d2d6e334809d075f6a122963e1c26e9c4b86",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func rewriteHandoverMarkers(moves []handoverMove, newID string, newGen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmv := moves[i]\n\t\tpath := mv.path\n\t\ttext, ok := out[path]\n\t\tif !ok {\n\t\t\ttext = mv.content\n\t\t}\n\t\tm := mv.region.Marker\n\t\tm.Record = newID\n\t\tm.Gen = newGen\n\t\topening, err := m.Open(mv.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s %s: %w\", path, mv.name, err)\n\t\t}\n\t\tindent, end, eol := splitOpeningLine(text, mv.region.Start)\n\t\tlineStart := mv.region.Start - len(indent)\n\t\ttext = text[:lineStart] + indent + opening + eol + text[end+len(eol):]\n\t\tout[path] = text\n\t}\n\treturn out, nil\n}\n",
+                "file": "internal/pipeline/handover.go",
+                "name": "rewriteHandoverMarkers"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "rewriteHandoverMarkers"
+          },
+          "kwargs": {
+            "code": "func rewriteHandoverMarkers(moves []handoverMove, newID string, newGen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmv := moves[i]\n\t\tpath := mv.path\n\t\ttext, ok := out[path]\n\t\tif !ok {\n\t\t\ttext = mv.content\n\t\t}\n\t\tm := mv.region.Marker\n\t\tm.Record = newID\n\t\tm.Gen = newGen\n\t\topening, err := m.Open(mv.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s %s: %w\", path, mv.name, err)\n\t\t}\n\t\tindent, end, eol := splitOpeningLine(text, mv.region.Start)\n\t\tlineStart := mv.region.Start - len(indent)\n\t\ttext = text[:lineStart] + indent + opening + eol + text[end+len(eol):]\n\t\tout[path] = text\n\t}\n\treturn out, nil\n}\n",
+            "file": "internal/pipeline/handover.go",
+            "name": "rewriteHandoverMarkers"
+          },
+          "kwargs_hash": "sha256:2352ad2122594c912d9967579153381ebe699f2f7903bc96d773b53b0f57062a",
+          "body": "sha256:e784c9318a1f7f9ccb27399e2633d4e00891b507059f06407e7a6c2c8fb08585"
+        }
+      ]
+    }
+  ]
+}
