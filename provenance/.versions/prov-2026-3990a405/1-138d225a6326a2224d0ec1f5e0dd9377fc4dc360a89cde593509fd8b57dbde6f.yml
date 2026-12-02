@@ -1,0 +1,49 @@
+id: prov-2026-3990a405
+version: 1
+content_hash: sha256:138d225a6326a2224d0ec1f5e0dd9377fc4dc360a89cde593509fd8b57dbde6f
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:47:52Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-3990a405
+  title: 'go: internal/pipeline/handover.go, rewriteHandoverMarkers'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The rewriteHandoverMarkers function returns each touched file's text with the moved regions' opening markers naming the new record.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, a slice of handoverMove, the new record's id string and the new record's gen string
+    - The function returns a map from file path string to file text string, and an error
+    - 'The function adds no imports: fmt comes from the file''s import list'
+    - The moves arrive in file order
+    - The moves are edited from the last to the first, so the offsets of earlier regions in a file stay valid
+    - The text a file starts from is the move's content
+    - For a later edit in the same file, the text continues from the text already rewritten
+    - The new marker is a copy of the region's marker with Record set to the new id and Gen set to the new gen
+    - The new marker's opening text is the string returned by the marker's Open method, defined in package inject on inject.Marker, which receives the move package's Comment() value and returns a string and an error
+    - The opening line is located with splitOpeningLine, defined in package pipeline, which receives the file content string and the region's Start offset int
+    - splitOpeningLine returns, in order, the line's indentation string, the int offset of the end of the line's text and the line ending string
+    - The opening line is replaced by the indentation, the new opening text and the original line ending
+    - The indentation of the opening line is kept
+    - The line ending of the opening line is kept
+    - No other text of the file changes
+    - An error from Open is returned as an error whose text is region, a space, the file path, a colon, the move's name, a colon, a space and the Open error, wrapping it
+    - Only files with at least one move appear in the result
+    - inject.Region has the fields Marker (an inject.Marker), Start (an int) and BodyHash (a string)
+    - inject.Marker has the string fields Record and Gen
+    - handoverMove is an unexported struct type defined in package pipeline, in the same file
+    - handoverMove has the string field path, the field pkg (a pointer to genpkg.Package), the field region (an inject.Region), the string field name and the string field content
+    - inject.Marker, from github.com/livecodelife/sedum/internal/inject, has the string fields Action, Variant, KwargsHash, Record and Gen, and the field Kwargs, a map from string to any
+  affected_scope:
+    - internal/pipeline/handover.go
+    - internal/cli/markers_handover_test.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2
