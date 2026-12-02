@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-3f004c72",
+      "gen": "sha256:7eb9becb9f6924b1e75b563afe8923b25c3aeea954ab29d927d73bca9e587260",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func writeHandover(outDir string, paths []string, contents map[string]string, oldRec recording.Recording, newRec recording.Recording) error {\n\trecDir := filepath.Join(outDir, \".sedum\", \"recordings\")\n\ttype stagedFile struct {\n\t\ttmp    string\n\t\ttarget string\n\t}\n\tvar staged []stagedFile\n\tcleanup := func() {\n\t\tfor _, s := range staged {\n\t\t\tos.Remove(s.tmp)\n\t\t}\n\t}\n\tfor _, p := range paths {\n\t\ttarget := filepath.Join(outDir, filepath.FromSlash(p))\n\t\tinfo, err := os.Stat(target)\n\t\tif err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t\ttmp, err := stageFile(target, contents[p], info.Mode().Perm())\n\t\tif err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t\tstaged = append(staged, stagedFile{tmp: tmp, target: target})\n\t}\n\tif err := recording.WriteRecords(recDir, oldRec); err != nil {\n\t\tcleanup()\n\t\treturn err\n\t}\n\tif err := recording.WriteRecords(recDir, newRec); err != nil {\n\t\tcleanup()\n\t\treturn err\n\t}\n\tfor _, s := range staged {\n\t\tif err := os.Rename(s.tmp, s.target); err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "writeHandover"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "writeHandover"
+          },
+          "kwargs": {
+            "code": "func writeHandover(outDir string, paths []string, contents map[string]string, oldRec recording.Recording, newRec recording.Recording) error {\n\trecDir := filepath.Join(outDir, \".sedum\", \"recordings\")\n\ttype stagedFile struct {\n\t\ttmp    string\n\t\ttarget string\n\t}\n\tvar staged []stagedFile\n\tcleanup := func() {\n\t\tfor _, s := range staged {\n\t\t\tos.Remove(s.tmp)\n\t\t}\n\t}\n\tfor _, p := range paths {\n\t\ttarget := filepath.Join(outDir, filepath.FromSlash(p))\n\t\tinfo, err := os.Stat(target)\n\t\tif err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t\ttmp, err := stageFile(target, contents[p], info.Mode().Perm())\n\t\tif err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t\tstaged = append(staged, stagedFile{tmp: tmp, target: target})\n\t}\n\tif err := recording.WriteRecords(recDir, oldRec); err != nil {\n\t\tcleanup()\n\t\treturn err\n\t}\n\tif err := recording.WriteRecords(recDir, newRec); err != nil {\n\t\tcleanup()\n\t\treturn err\n\t}\n\tfor _, s := range staged {\n\t\tif err := os.Rename(s.tmp, s.target); err != nil {\n\t\t\tcleanup()\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "writeHandover"
+          },
+          "kwargs_hash": "sha256:d9f6a2a4571ce02d0c3647a368365b048ca1e81b1e891257406f9f0c4ab0c326",
+          "body": "sha256:70be07e390049ab03630971b1d1c640fcb2d2769d5a124c04c446d68956797e6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-1bd136e7",
+      "gen": "sha256:0074c7c23bb086ac92f1b300351ff8036c72081de0cf7c0eb8e848f245a294ab",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setType",
+              "kwargs": {
+                "code": "type HandoverNote struct {\n\tPath    string\n\tAction  string\n\tVariant string\n\tName    string\n\tWhy     string\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "HandoverNote"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setType",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:ebb283283a745fdc09f0294b6e79bd879a830829cb964550ec6b4432fee5bb72",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverNote"
+          },
+          "kwargs": {
+            "code": "type HandoverNote struct {\n\tPath    string\n\tAction  string\n\tVariant string\n\tName    string\n\tWhy     string\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "HandoverNote"
+          },
+          "kwargs_hash": "sha256:40a7d04885bf2034863496bc43a7036e00e02f6dd18d66e841405e417226218f",
+          "body": "sha256:4c56bf84f0783cfe27d06e5a1c226e6e22f4cde90f790f35c4869c12ea649f27"
+        }
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@ id: prov-2026-4e35027e
 title: 'go: internal/pipeline/handover.go, handoverSelect'
 type: imprint
 status: open
-version: 2
-reason: Split compound constraints and state marker field types
+version: 4
+reason: State that the relative file path, not the Output-joined one, is passed on
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The handoverSelect function resolves each region selector to the one region it names and checks that it may move.
@@ -16,7 +16,6 @@ constraints:
   - The map of owners is the one ownersOf returns, defined in package pipeline, which receives a pointer to record.Set and returns a map from string to inject.Owner
   - It handles the config's Regions in order
   - It parses each selector with parseHandoverSelector, defined in package pipeline, which receives the selector string and returns a file string, a name string and an error; its error is returned as it is
-  - The file is read from the file path joined, with the platform's separator, under the config's Output
   - A failure to read the file is returned as an error whose text is region, a space, the selector, a colon, a space and the read error, wrapping the read error
   - The generator packages claiming the file are looked up with the set's ForExtension method, which receives the file's extension in lower case with its leading dot and returns a slice of pointers to genpkg.Package
   - When no package claims the file it fails with the error text region, a space, the selector, a space and no generator package claims the file
@@ -29,19 +28,21 @@ constraints:
   - An error from checkHandoverMove is returned as it is, with a nil slice and a nil report
   - A note whose move bool is false is added to the report's Unchanged and the region is not moved
   - A note whose move bool is true is added to the report's Moved
-  - A region to move is added to the returned slice as a handoverMove holding the file path, the package, the region, the selector's name part and the file's text
   - The returned slice holds the moves in the order of the selectors
   - The report is returned non-nil on success, with empty Files and Recordings
   - When no region matches it fails with an error whose text is region, a space, the selector, a colon, a space and no v2 region of that name in the file
   - Only regions whose marker's Foreign field, a bool, is false are candidates
   - Only regions whose marker's Version field, an int, equals 2 are candidates
-  - checkHandoverMove receives, in order, the selector string, the file path string, the pointer to genpkg.Package, the inject.Region, the owners map, the new record's pointer to record.Record, the old record's canonical id string and the config's From string as written
   - checkHandoverMove returns, in order, a HandoverNote, a bool saying whether to move and an error
   - When more than one region matches it fails with an error whose text is region, a space, the selector, a colon, a space, the number of matches as a decimal integer, a space and regions have that name
   - The error for more than one match ends, after the words regions have that name, with a semicolon, a space and the words name the receiver too
+  - The file is read from disk at the selector's relative file path converted to the platform's separator and joined under the config's Output; this joined path is used only to read the file
+  - The file path used everywhere else is the selector's relative, slash-separated file path as parseHandoverSelector returned it, never the path joined under Output
+  - A region to move is added to the returned slice as a handoverMove whose path field is the selector's relative, slash-separated file path, whose pkg field is the package, whose region field is the region, whose name field is the selector's name part and whose content field is the file's text
+  - checkHandoverMove receives, in order, the selector string, the selector's relative, slash-separated file path as a string (never the path joined under Output), the pointer to genpkg.Package, the inject.Region, the owners map, the new record's pointer to record.Record, the old record's canonical id string and the config's From string as written
+  - The Path of the notes reported and the file path in error texts are the selector's relative, slash-separated file path, never the path joined under Output
 affected_scope:
   - internal/pipeline/handover.go
-  - internal/cli/markers_handover_test.go
 forbidden_scope: []
 implements: prov-2026-5ae449c1
 implements_version: 2

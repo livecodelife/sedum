@@ -1,0 +1,63 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-febd7e4e",
+      "gen": "sha256:25e7ad317a129918ea95d32afbcc7eb4e240c9a72dea94938c52f1927c17e459",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func regionNames(m inject.Marker) []string {\n\tvar out []string\n\tname, hasName := m.Kwargs[\"name\"].(string)\n\tif hasName {\n\t\tout = append(out, name)\n\t\tif receiver, ok := m.Kwargs[\"receiver\"].(string); ok \u0026\u0026 receiver != \"\" {\n\t\t\tout = append(out, receiver+\".\"+name)\n\t\t}\n\t}\n\tif path, ok := m.Kwargs[\"path\"].(string); ok {\n\t\tout = append(out, path)\n\t}\n\treturn out\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "regionNames"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "regionNames"
+          },
+          "kwargs": {
+            "code": "func regionNames(m inject.Marker) []string {\n\tvar out []string\n\tname, hasName := m.Kwargs[\"name\"].(string)\n\tif hasName {\n\t\tout = append(out, name)\n\t\tif receiver, ok := m.Kwargs[\"receiver\"].(string); ok \u0026\u0026 receiver != \"\" {\n\t\t\tout = append(out, receiver+\".\"+name)\n\t\t}\n\t}\n\tif path, ok := m.Kwargs[\"path\"].(string); ok {\n\t\tout = append(out, path)\n\t}\n\treturn out\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "regionNames"
+          },
+          "kwargs_hash": "sha256:3679672e17935bc0da50b35cf2a11803f6f9954d1ce7f566488c82c4247ea1f1",
+          "body": "sha256:e3dbc7d9a7f458110595f3002205660a6511edd198bf5ce37acf3ed0f530b341"
+        }
+      ]
+    }
+  ]
+}

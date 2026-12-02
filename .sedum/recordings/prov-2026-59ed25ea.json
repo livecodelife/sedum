@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-59ed25ea",
+      "gen": "sha256:046e2509903ec1d424634f66d2193d127190732b070d91e6f4edf010f9223973",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func checkHandoverMove(sel string, file string, pkg *genpkg.Package, r inject.Region, owners map[string]inject.Owner, to *record.Record, fromID string, fromRaw string) (note HandoverNote, move bool, err error) {\n\tname := sel\n\tfor i := range sel {\n\t\tif sel[i] == ':' {\n\t\t\tname = sel[i+1:]\n\t\t\tbreak\n\t\t}\n\t}\n\tnote = HandoverNote{Path: file, Action: r.Marker.Action, Variant: r.Marker.Variant, Name: name}\n\towner := inject.Canonical(owners, r.Marker.Record)\n\tif owner == to.ID {\n\t\tnote.Why = fmt.Sprintf(\"already owned by %s\", to.ID)\n\t\treturn note, false, nil\n\t}\n\tif owner != fromID {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s is owned by %s, not %s\", sel, r.Marker.Record, fromRaw)\n\t}\n\tbodyState := (inject.OwnedRegion{Path: file, Package: pkg, Region: r}).BodyState()\n\tif bodyState != inject.BodyIntact {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s: its text does not match its body hash\", sel)\n\t}\n\tif !to.Authorizes(file) {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s record %s does not authorize %s\", sel, to.ID, file)\n\t}\n\tif entry, forbidden := to.Forbids(file); forbidden {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s record %s forbids %s through %s\", sel, to.ID, file, entry)\n\t}\n\tnote.Why = \"\"\n\treturn note, true, nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "checkHandoverMove"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "github.com/livecodelife/sedum/internal/record"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/record"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/record"
+          },
+          "kwargs_hash": "sha256:8809a67b243139cbf04beb720a1e86b506fa6c021747c9682a57c3e9d1dec2d1",
+          "body": "sha256:527c0befadfcad873cb5f9da4ab560755bc3040424ba6241011c3abf87fcc5e0"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "checkHandoverMove"
+          },
+          "kwargs": {
+            "code": "func checkHandoverMove(sel string, file string, pkg *genpkg.Package, r inject.Region, owners map[string]inject.Owner, to *record.Record, fromID string, fromRaw string) (note HandoverNote, move bool, err error) {\n\tname := sel\n\tfor i := range sel {\n\t\tif sel[i] == ':' {\n\t\t\tname = sel[i+1:]\n\t\t\tbreak\n\t\t}\n\t}\n\tnote = HandoverNote{Path: file, Action: r.Marker.Action, Variant: r.Marker.Variant, Name: name}\n\towner := inject.Canonical(owners, r.Marker.Record)\n\tif owner == to.ID {\n\t\tnote.Why = fmt.Sprintf(\"already owned by %s\", to.ID)\n\t\treturn note, false, nil\n\t}\n\tif owner != fromID {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s is owned by %s, not %s\", sel, r.Marker.Record, fromRaw)\n\t}\n\tbodyState := (inject.OwnedRegion{Path: file, Package: pkg, Region: r}).BodyState()\n\tif bodyState != inject.BodyIntact {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s: its text does not match its body hash\", sel)\n\t}\n\tif !to.Authorizes(file) {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s record %s does not authorize %s\", sel, to.ID, file)\n\t}\n\tif entry, forbidden := to.Forbids(file); forbidden {\n\t\treturn HandoverNote{}, false, fmt.Errorf(\"region %s record %s forbids %s through %s\", sel, to.ID, file, entry)\n\t}\n\tnote.Why = \"\"\n\treturn note, true, nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "checkHandoverMove"
+          },
+          "kwargs_hash": "sha256:3b203c727673c90545dfa215e87057d5622eac9540b1883fb00ba127aa838cc2",
+          "body": "sha256:3824974bc3f798bbbcb61d053d16fd56dd6bcc79d1c84ab61013f823fb4b9aea"
+        }
+      ]
+    }
+  ]
+}

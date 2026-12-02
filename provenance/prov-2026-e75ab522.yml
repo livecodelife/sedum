@@ -2,8 +2,8 @@ id: prov-2026-e75ab522
 title: 'go: internal/cli/markers_handover.go, printHandover'
 type: imprint
 status: open
-version: 1
-reason: ""
+version: 2
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The printHandover function prints a handover's report.
@@ -32,7 +32,6 @@ constraints:
   - Every line ends with a newline
 affected_scope:
   - internal/cli/markers_handover.go
-  - internal/cli/markers_handover_test.go
 forbidden_scope: []
 implements: prov-2026-5ae449c1
 implements_version: 1

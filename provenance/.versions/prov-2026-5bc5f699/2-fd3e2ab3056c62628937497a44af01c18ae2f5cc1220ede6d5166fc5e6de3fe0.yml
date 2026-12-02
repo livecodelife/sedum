@@ -1,0 +1,37 @@
+id: prov-2026-5bc5f699
+version: 2
+content_hash: sha256:fd3e2ab3056c62628937497a44af01c18ae2f5cc1220ede6d5166fc5e6de3fe0
+parent_hash: sha256:7f16bbd06bf0ebb18cca3b7ea3e2dc70ea4091152de80f6c39248ea1abcc635f
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:54:39Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-5bc5f699
+  title: 'go: internal/pipeline/handover.go, parseHandoverSelector'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The parseHandoverSelector function splits a region selector into its file and name.
+  constraints:
+    - The function is unexported
+    - The function receives a selector string, sel, as its only argument
+    - The function returns a file string, a name string and an error, in that order
+    - 'The function adds no imports: fmt, path, path/filepath and strings come from the file''s import list'
+    - The selector is split at its first colon, so a name may itself contain colons
+    - A selector with no colon is refused
+    - A selector with an empty file part is refused
+    - A selector with an empty name part is refused
+    - A refusal returns empty file and name and an error whose text is region, a space, the selector quoted as by the %q verb, a space and is not <file>:<name>
+    - The returned file is the file part converted from the platform's separator to slashes, as by filepath.ToSlash, then cleaned as a slash-separated path, as by path.Clean
+    - The returned name is the part after the first colon, unchanged
+    - On success the returned error is nil
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

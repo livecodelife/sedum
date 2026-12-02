@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-4e35027e",
+      "gen": "sha256:71d1c2844f991481b4daec269b6d57802230d973c9d90da592992b3b5798c1ec",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func handoverSelect(cfg HandoverConfig, set *genpkg.Set, owners map[string]inject.Owner, newRec *record.Record, oldID string) ([]handoverMove, *HandoverReport, error) {\n\treport := \u0026HandoverReport{}\n\tvar moves []handoverMove\n\tfor _, selector := range cfg.Regions {\n\t\tfile, name, err := parseHandoverSelector(selector)\n\t\tif err != nil {\n\t\t\treturn nil, nil, err\n\t\t}\n\t\tdata, err := os.ReadFile(filepath.Join(cfg.Output, filepath.FromSlash(file)))\n\t\tif err != nil {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: %w\", selector, err)\n\t\t}\n\t\ttext := string(data)\n\t\text := strings.ToLower(filepath.Ext(file))\n\t\tclaimants := set.ForExtension(ext)\n\t\tif len(claimants) == 0 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s no generator package claims the file\", selector)\n\t\t}\n\t\tpkg := packageDeclaringActions(set, file, text, claimants[0])\n\t\tregions, err := inject.FindRegions(pkg.Comment(), text)\n\t\tif err != nil {\n\t\t\treturn nil, nil, fmt.Errorf(\"file %s: %w\", file, err)\n\t\t}\n\t\tvar matches []inject.Region\n\t\tfor _, r := range regions {\n\t\t\tif r.Marker.Foreign || r.Marker.Version != 2 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor _, n := range regionNames(r.Marker) {\n\t\t\t\tif n == name {\n\t\t\t\t\tmatches = append(matches, r)\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif len(matches) == 0 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: no v2 region of that name in the file\", selector)\n\t\t}\n\t\tif len(matches) \u003e 1 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: %d regions have that name; name the receiver too\", selector, len(matches))\n\t\t}\n\t\tregion := matches[0]\n\t\tnote, move, err := checkHandoverMove(selector, file, pkg, region, owners, newRec, oldID, cfg.From)\n\t\tif err != nil {\n\t\t\treturn nil, nil, err\n\t\t}\n\t\tif !move {\n\t\t\treport.Unchanged = append(report.Unchanged, note)\n\t\t\tcontinue\n\t\t}\n\t\treport.Moved = append(report.Moved, note)\n\t\tmoves = append(moves, handoverMove{path: file, pkg: pkg, region: region, name: name, content: text})\n\t}\n\treturn moves, report, nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "handoverSelect"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "os"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "os"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "os"
+          },
+          "kwargs_hash": "sha256:15afb094d7547e523afdbef118648a616c86e173e9a2a8e580882379abd51680",
+          "body": "sha256:7c6e309eb2575d4aa451ec2ab83161d13e9ae03bbca3a4d2ecf30ce12adf0905"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "handoverSelect"
+          },
+          "kwargs": {
+            "code": "func handoverSelect(cfg HandoverConfig, set *genpkg.Set, owners map[string]inject.Owner, newRec *record.Record, oldID string) ([]handoverMove, *HandoverReport, error) {\n\treport := \u0026HandoverReport{}\n\tvar moves []handoverMove\n\tfor _, selector := range cfg.Regions {\n\t\tfile, name, err := parseHandoverSelector(selector)\n\t\tif err != nil {\n\t\t\treturn nil, nil, err\n\t\t}\n\t\tdata, err := os.ReadFile(filepath.Join(cfg.Output, filepath.FromSlash(file)))\n\t\tif err != nil {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: %w\", selector, err)\n\t\t}\n\t\ttext := string(data)\n\t\text := strings.ToLower(filepath.Ext(file))\n\t\tclaimants := set.ForExtension(ext)\n\t\tif len(claimants) == 0 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s no generator package claims the file\", selector)\n\t\t}\n\t\tpkg := packageDeclaringActions(set, file, text, claimants[0])\n\t\tregions, err := inject.FindRegions(pkg.Comment(), text)\n\t\tif err != nil {\n\t\t\treturn nil, nil, fmt.Errorf(\"file %s: %w\", file, err)\n\t\t}\n\t\tvar matches []inject.Region\n\t\tfor _, r := range regions {\n\t\t\tif r.Marker.Foreign || r.Marker.Version != 2 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor _, n := range regionNames(r.Marker) {\n\t\t\t\tif n == name {\n\t\t\t\t\tmatches = append(matches, r)\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif len(matches) == 0 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: no v2 region of that name in the file\", selector)\n\t\t}\n\t\tif len(matches) \u003e 1 {\n\t\t\treturn nil, nil, fmt.Errorf(\"region %s: %d regions have that name; name the receiver too\", selector, len(matches))\n\t\t}\n\t\tregion := matches[0]\n\t\tnote, move, err := checkHandoverMove(selector, file, pkg, region, owners, newRec, oldID, cfg.From)\n\t\tif err != nil {\n\t\t\treturn nil, nil, err\n\t\t}\n\t\tif !move {\n\t\t\treport.Unchanged = append(report.Unchanged, note)\n\t\t\tcontinue\n\t\t}\n\t\treport.Moved = append(report.Moved, note)\n\t\tmoves = append(moves, handoverMove{path: file, pkg: pkg, region: region, name: name, content: text})\n\t}\n\treturn moves, report, nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "handoverSelect"
+          },
+          "kwargs_hash": "sha256:756db17f442b2a44461911ea11c6bf9aa82da71134a258946fdbc40b23ea6456",
+          "body": "sha256:31c607efd27b7bb664dadb7e4939561cda9a651a9beebe44fee2d638582abe8e"
+        }
+      ]
+    }
+  ]
+}

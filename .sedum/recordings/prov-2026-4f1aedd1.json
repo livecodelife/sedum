@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-4f1aedd1",
+      "gen": "sha256:cf7c508049772958743a2b5d7c1b60dac240b0fc3ee1e91d06b50560e932b134",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "github.com/livecodelife/sedum/internal/recording"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func moveRecordingEntry(from *recording.Record, dest *recording.Record, fromRec *recording.Recording, toRec *recording.Recording, m handoverMove) error {\n\tmarker := m.region.Marker\n\tkey := recording.RegionKey(m.path, marker.Action, marker.Variant, marker.Kwargs)\n\tentryIdx := -1\n\tfor i, r := range from.Regions {\n\t\tif recording.RegionKey(r.Path, r.Action, r.Variant, r.ID) == key {\n\t\t\tentryIdx = i\n\t\t\tbreak\n\t\t}\n\t}\n\tif entryIdx \u003c 0 {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s has no entry for it\", m.path, m.name, from.RecordID)\n\t}\n\tentry := from.Regions[entryIdx]\n\tif entry.KwargsHash != marker.KwargsHash {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s holds different hashes than the marker\", m.path, m.name, from.RecordID)\n\t}\n\tif entry.Body != m.region.BodyHash {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s holds different hashes than the marker\", m.path, m.name, from.RecordID)\n\t}\n\tmatchPhase, matchInv, matches := -1, -1, 0\n\tfor pi, p := range from.Phases {\n\t\tfor ii, inv := range p.Invocations {\n\t\t\tif inv.Action == entry.Action \u0026\u0026 kwargsCover(inv.Kwargs, entry.Kwargs) {\n\t\t\t\tmatches++\n\t\t\t\tmatchPhase, matchInv = pi, ii\n\t\t\t}\n\t\t}\n\t}\n\tif matches \u003e 1 {\n\t\treturn fmt.Errorf(\"region %s:%s: more than one invocation in the recording of %s produces it\", m.path, m.name, from.RecordID)\n\t}\n\tif matches == 0 {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s has no invocation that produces it\", m.path, m.name, from.RecordID)\n\t}\n\tinv := from.Phases[matchPhase].Invocations[matchInv]\n\tinvs := from.Phases[matchPhase].Invocations\n\tfrom.Phases[matchPhase].Invocations = append(invs[:matchInv], invs[matchInv+1:]...)\n\tfrom.Regions = append(from.Regions[:entryIdx], from.Regions[entryIdx+1:]...)\n\tif len(dest.Phases) == 0 {\n\t\tdest.Phases = append(dest.Phases, recording.Phase{Name: recording.DefaultPhase})\n\t}\n\tdest.Phases[0].Invocations = append(dest.Phases[0].Invocations, inv)\n\tdest.Regions = append(dest.Regions, entry)\n\thasFile := false\n\tfor _, f := range dest.Files {\n\t\tif f.Path == m.path {\n\t\t\thasFile = true\n\t\t\tbreak\n\t\t}\n\t}\n\tif !hasFile {\n\t\tfor _, f := range from.Files {\n\t\t\tif f.Path != m.path {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdest.Files = append(dest.Files, f)\n\t\t\tif pkg, ok := fromRec.Packages[f.Package]; ok {\n\t\t\t\tif toRec.Packages == nil {\n\t\t\t\t\ttoRec.Packages = map[string]recording.Package{}\n\t\t\t\t}\n\t\t\t\ttoRec.Packages[f.Package] = pkg\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "moveRecordingEntry"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/recording"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "github.com/livecodelife/sedum/internal/recording"
+          },
+          "kwargs_hash": "sha256:609897a53b0d082acc5789820091571e5f97a406a7747ee21c4c7023c18e8393",
+          "body": "sha256:77eda6b9872215a21291b42d59b9ec4b021705be869f51a3d61adc6dcb120e03"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "moveRecordingEntry"
+          },
+          "kwargs": {
+            "code": "func moveRecordingEntry(from *recording.Record, dest *recording.Record, fromRec *recording.Recording, toRec *recording.Recording, m handoverMove) error {\n\tmarker := m.region.Marker\n\tkey := recording.RegionKey(m.path, marker.Action, marker.Variant, marker.Kwargs)\n\tentryIdx := -1\n\tfor i, r := range from.Regions {\n\t\tif recording.RegionKey(r.Path, r.Action, r.Variant, r.ID) == key {\n\t\t\tentryIdx = i\n\t\t\tbreak\n\t\t}\n\t}\n\tif entryIdx \u003c 0 {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s has no entry for it\", m.path, m.name, from.RecordID)\n\t}\n\tentry := from.Regions[entryIdx]\n\tif entry.KwargsHash != marker.KwargsHash {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s holds different hashes than the marker\", m.path, m.name, from.RecordID)\n\t}\n\tif entry.Body != m.region.BodyHash {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s holds different hashes than the marker\", m.path, m.name, from.RecordID)\n\t}\n\tmatchPhase, matchInv, matches := -1, -1, 0\n\tfor pi, p := range from.Phases {\n\t\tfor ii, inv := range p.Invocations {\n\t\t\tif inv.Action == entry.Action \u0026\u0026 kwargsCover(inv.Kwargs, entry.Kwargs) {\n\t\t\t\tmatches++\n\t\t\t\tmatchPhase, matchInv = pi, ii\n\t\t\t}\n\t\t}\n\t}\n\tif matches \u003e 1 {\n\t\treturn fmt.Errorf(\"region %s:%s: more than one invocation in the recording of %s produces it\", m.path, m.name, from.RecordID)\n\t}\n\tif matches == 0 {\n\t\treturn fmt.Errorf(\"region %s:%s: the recording of %s has no invocation that produces it\", m.path, m.name, from.RecordID)\n\t}\n\tinv := from.Phases[matchPhase].Invocations[matchInv]\n\tinvs := from.Phases[matchPhase].Invocations\n\tfrom.Phases[matchPhase].Invocations = append(invs[:matchInv], invs[matchInv+1:]...)\n\tfrom.Regions = append(from.Regions[:entryIdx], from.Regions[entryIdx+1:]...)\n\tif len(dest.Phases) == 0 {\n\t\tdest.Phases = append(dest.Phases, recording.Phase{Name: recording.DefaultPhase})\n\t}\n\tdest.Phases[0].Invocations = append(dest.Phases[0].Invocations, inv)\n\tdest.Regions = append(dest.Regions, entry)\n\thasFile := false\n\tfor _, f := range dest.Files {\n\t\tif f.Path == m.path {\n\t\t\thasFile = true\n\t\t\tbreak\n\t\t}\n\t}\n\tif !hasFile {\n\t\tfor _, f := range from.Files {\n\t\t\tif f.Path != m.path {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdest.Files = append(dest.Files, f)\n\t\t\tif pkg, ok := fromRec.Packages[f.Package]; ok {\n\t\t\t\tif toRec.Packages == nil {\n\t\t\t\t\ttoRec.Packages = map[string]recording.Package{}\n\t\t\t\t}\n\t\t\t\ttoRec.Packages[f.Package] = pkg\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "moveRecordingEntry"
+          },
+          "kwargs_hash": "sha256:f2809a389209820dcd01b35e804cfdce8f994999bbebc6d560fe1f118282d12c",
+          "body": "sha256:70a237a2855513cfb7eb52dc4f576898f722a85d7f8caea95c180958a1850bbf"
+        }
+      ]
+    }
+  ]
+}

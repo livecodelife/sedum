@@ -2,8 +2,8 @@ id: prov-2026-59ed25ea
 title: 'go: internal/pipeline/handover.go, checkHandoverMove'
 type: imprint
 status: open
-version: 2
-reason: Separate each requirement from the collaborator shape
+version: 3
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The checkHandoverMove function checks that one region may be handed to the new record.
@@ -41,7 +41,6 @@ constraints:
   - The Forbids method of record.Record receives a path string and returns the covering entry as a string and a bool that is true when forbidden
 affected_scope:
   - internal/pipeline/handover.go
-  - internal/cli/markers_handover_test.go
 forbidden_scope: []
 implements: prov-2026-5ae449c1
 implements_version: 1

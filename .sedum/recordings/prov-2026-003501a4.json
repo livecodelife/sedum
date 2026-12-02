@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-003501a4",
+      "gen": "sha256:9255ccd3811bab49d1dd8a2387c6d4bbffa12c106b31c71e44dad3815fb2798c",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func verifyHandover(cfg HandoverConfig, rewritten map[string]string, recs ...recording.Recording) error {\n\ttmp, err := os.MkdirTemp(\"\", \"sedum-handover-\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.RemoveAll(tmp)\n\n\tmerged := recording.Recording{\n\t\tVariables:    recs[0].Variables,\n\t\tSedumVersion: recs[0].SedumVersion,\n\t\tPackages:     map[string]recording.Package{},\n\t}\n\tseen := map[string]bool{}\n\texpected := map[string]string{}\n\tvar considered []string\n\tfor _, r := range recs {\n\t\tmerged.Records = append(merged.Records, r.Records...)\n\t\tfor name, pkg := range r.Packages {\n\t\t\tmerged.Packages[name] = pkg\n\t\t}\n\t\tfor _, rec := range r.Records {\n\t\t\tfor _, f := range rec.Files {\n\t\t\t\tif seen[f.Path] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tseen[f.Path] = true\n\t\t\t\tdata, err := os.ReadFile(filepath.Join(cfg.Output, f.Path))\n\t\t\t\tif err != nil {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tconsidered = append(considered, f.Path)\n\t\t\t\texpected[f.Path] = string(data)\n\t\t\t}\n\t\t}\n\t}\n\n\tfor p := range rewritten {\n\t\tif _, ok := expected[p]; !ok {\n\t\t\treturn fmt.Errorf(\"file %s is named by neither recording\", p)\n\t\t}\n\t}\n\tfor _, p := range considered {\n\t\tif text, ok := rewritten[p]; ok {\n\t\t\texpected[p] = text\n\t\t}\n\t}\n\n\tfor p, text := range expected {\n\t\tfull := filepath.Join(tmp, p)\n\t\tif err := os.MkdirAll(filepath.Dir(full), 0755); err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif err := os.WriteFile(full, []byte(text), 0644); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\n\tif _, err := Replay(merged, ReplayConfig{\n\t\tGenerators: cfg.Generators,\n\t\tRecords:    cfg.Records,\n\t\tVariables:  cfg.Variables,\n\t\tOutput:     tmp,\n\t}); err != nil {\n\t\treturn fmt.Errorf(\"the replay that checks the handover failed: %w\", err)\n\t}\n\n\tvar changed []string\n\tfor p, want := range expected {\n\t\tgot, err := os.ReadFile(filepath.Join(tmp, p))\n\t\tif err != nil || string(got) != want {\n\t\t\tchanged = append(changed, p)\n\t\t}\n\t}\n\tif len(changed) \u003e 0 {\n\t\tsort.Strings(changed)\n\t\treturn fmt.Errorf(\"a replay of the recordings after the handover would change %s; nothing was written\", strings.Join(changed, \", \"))\n\t}\n\treturn nil\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "verifyHandover"
+              }
+            },
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "sort"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "sort"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "sort"
+          },
+          "kwargs_hash": "sha256:17459f1049e95a850c6d026b7045b5af4e8f592e6b2d4be554be15138764898a",
+          "body": "sha256:f197172617ae21ef23b1855b09aafb14571020ae81bff877d63d3ff81f4bf63c"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "verifyHandover"
+          },
+          "kwargs": {
+            "code": "func verifyHandover(cfg HandoverConfig, rewritten map[string]string, recs ...recording.Recording) error {\n\ttmp, err := os.MkdirTemp(\"\", \"sedum-handover-\")\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer os.RemoveAll(tmp)\n\n\tmerged := recording.Recording{\n\t\tVariables:    recs[0].Variables,\n\t\tSedumVersion: recs[0].SedumVersion,\n\t\tPackages:     map[string]recording.Package{},\n\t}\n\tseen := map[string]bool{}\n\texpected := map[string]string{}\n\tvar considered []string\n\tfor _, r := range recs {\n\t\tmerged.Records = append(merged.Records, r.Records...)\n\t\tfor name, pkg := range r.Packages {\n\t\t\tmerged.Packages[name] = pkg\n\t\t}\n\t\tfor _, rec := range r.Records {\n\t\t\tfor _, f := range rec.Files {\n\t\t\t\tif seen[f.Path] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tseen[f.Path] = true\n\t\t\t\tdata, err := os.ReadFile(filepath.Join(cfg.Output, f.Path))\n\t\t\t\tif err != nil {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tconsidered = append(considered, f.Path)\n\t\t\t\texpected[f.Path] = string(data)\n\t\t\t}\n\t\t}\n\t}\n\n\tfor p := range rewritten {\n\t\tif _, ok := expected[p]; !ok {\n\t\t\treturn fmt.Errorf(\"file %s is named by neither recording\", p)\n\t\t}\n\t}\n\tfor _, p := range considered {\n\t\tif text, ok := rewritten[p]; ok {\n\t\t\texpected[p] = text\n\t\t}\n\t}\n\n\tfor p, text := range expected {\n\t\tfull := filepath.Join(tmp, p)\n\t\tif err := os.MkdirAll(filepath.Dir(full), 0755); err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif err := os.WriteFile(full, []byte(text), 0644); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\n\tif _, err := Replay(merged, ReplayConfig{\n\t\tGenerators: cfg.Generators,\n\t\tRecords:    cfg.Records,\n\t\tVariables:  cfg.Variables,\n\t\tOutput:     tmp,\n\t}); err != nil {\n\t\treturn fmt.Errorf(\"the replay that checks the handover failed: %w\", err)\n\t}\n\n\tvar changed []string\n\tfor p, want := range expected {\n\t\tgot, err := os.ReadFile(filepath.Join(tmp, p))\n\t\tif err != nil || string(got) != want {\n\t\t\tchanged = append(changed, p)\n\t\t}\n\t}\n\tif len(changed) \u003e 0 {\n\t\tsort.Strings(changed)\n\t\treturn fmt.Errorf(\"a replay of the recordings after the handover would change %s; nothing was written\", strings.Join(changed, \", \"))\n\t}\n\treturn nil\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "verifyHandover"
+          },
+          "kwargs_hash": "sha256:59fb50a01fc98ee01b97da27c4e77e04523258738f7edb6d6445cfb8fa1d551f",
+          "body": "sha256:4f8ea4192043e6232f86abfa4017da6c4e72d1414c244a91631c1296bf657463"
+        }
+      ]
+    }
+  ]
+}

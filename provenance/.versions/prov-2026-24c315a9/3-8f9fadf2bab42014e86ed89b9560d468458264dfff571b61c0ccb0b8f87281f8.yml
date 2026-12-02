@@ -1,0 +1,35 @@
+id: prov-2026-24c315a9
+version: 3
+content_hash: sha256:8f9fadf2bab42014e86ed89b9560d468458264dfff571b61c0ccb0b8f87281f8
+parent_hash: sha256:ec4a456bac45a2eeef92d2bf181cbb9979f249973c9134fb806de38cc151b8bc
+reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+author: calebcowen@gmail.com
+created_at: "2026-12-02T00:54:36Z"
+spec_hashes:
+  - sha256:24afa2a8dd7f8f1e70a340733df94ddb6620efd30e6770bc938c056e9cc63d3e
+content:
+  id: prov-2026-24c315a9
+  title: 'go: internal/pipeline/handover.go, handoverMove'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The handoverMove type is one region to move with the file it sits in.
+  constraints:
+    - handoverMove is an unexported struct type in package pipeline
+    - 'It adds no imports: genpkg and inject come from the file''s import list, genpkg.Package and inject.Region as types'
+    - genpkg.Package is defined in github.com/livecodelife/sedum/internal/genpkg and inject.Region in github.com/livecodelife/sedum/internal/inject
+    - handoverMove has the string field path, the slash-separated file path
+    - handoverMove has the field pkg, a pointer to genpkg.Package, the package that wrote the region
+    - handoverMove has the field region, an inject.Region
+    - handoverMove has the string field name, the name part of the selector
+    - handoverMove has the string field content, the whole text of the file the region sits in
+    - inject.Region has the field Marker, an inject.Marker, the field Start, an int, the byte offset of the first byte of the opening marker line, the field End, an int, and the field BodyHash, a string, the body hash of the text actually present
+    - inject.Marker has the string fields Action, Variant, KwargsHash, Record and Gen, and the field Kwargs, a map from string to any
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 1
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

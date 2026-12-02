@@ -1,0 +1,87 @@
+{
+  "sedum_version": "0.14.0",
+  "packages": {
+    "go": {
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "records": [
+    {
+      "record_id": "prov-2026-3659e7b4",
+      "gen": "sha256:ae48f7316d1a3da5562d5133faf0bbac927cdce90586fb3f368bc47f7f5b4b8a",
+      "created_at": "2026-12-02",
+      "files": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "package": "go",
+          "template": "*/{pkg}/{name}.go",
+          "captures": {
+            "name": "handover",
+            "pkg": "pipeline"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "name": "default",
+          "invocations": [
+            {
+              "action": "addImport",
+              "kwargs": {
+                "file": "internal/pipeline/handover.go",
+                "path": "reflect"
+              }
+            },
+            {
+              "action": "setFunction",
+              "kwargs": {
+                "code": "func kwargsCover(inv map[string]any, entry map[string]any) bool {\n\tif len(entry) == 0 {\n\t\treturn false\n\t}\n\tfor k, want := range entry {\n\t\tgot, ok := inv[k]\n\t\tif !ok {\n\t\t\treturn false\n\t\t}\n\t\tif !reflect.DeepEqual(got, want) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}",
+                "file": "internal/pipeline/handover.go",
+                "name": "kwargsCover"
+              }
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "addImport",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:d6a9443c14d82b7bdf19bb96637f957fd44ad9bfbe8f167c97e6f7699c8b830f",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "path": "reflect"
+          },
+          "kwargs": {
+            "file": "internal/pipeline/handover.go",
+            "path": "reflect"
+          },
+          "kwargs_hash": "sha256:dfd42794207cc01b9e1325d7b0d94c9daf55b942610163d447310dcfd245b6ab",
+          "body": "sha256:893cf368d31e1d8fe04189a0aba8627e8e69b39eafe10bea46d39a275e986fa2"
+        },
+        {
+          "path": "internal/pipeline/handover.go",
+          "action": "setFunction",
+          "variant": "",
+          "tier": "owned",
+          "pkg": "sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537",
+          "id": {
+            "file": "internal/pipeline/handover.go",
+            "name": "kwargsCover"
+          },
+          "kwargs": {
+            "code": "func kwargsCover(inv map[string]any, entry map[string]any) bool {\n\tif len(entry) == 0 {\n\t\treturn false\n\t}\n\tfor k, want := range entry {\n\t\tgot, ok := inv[k]\n\t\tif !ok {\n\t\t\treturn false\n\t\t}\n\t\tif !reflect.DeepEqual(got, want) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}",
+            "file": "internal/pipeline/handover.go",
+            "name": "kwargsCover"
+          },
+          "kwargs_hash": "sha256:8575ccff42e3a53aafd87f16c96207dd1e7c63f4ddb3e2eea1aa27f614465594",
+          "body": "sha256:1b1d3ae92e854f58f6f7410ee3df0e077b3d345467b2ad82797d0e60dd78e349"
+        }
+      ]
+    }
+  ]
+}
