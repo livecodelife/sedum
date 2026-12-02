@@ -30,6 +30,18 @@ Why: measured on 2026-10-21, Haiku selects only one top-level function per recor
 
 Review check: an imprint with two or more top-level functions is flagged. A blueprint may still cover several behaviours, one imprint for each function.
 
+## Splitting a record moves its regions with `sedum markers handover`
+
+When you split a record into per-function imprints, the code already grown keeps its markers naming the old record, so `sedum grow --only <new imprint>` selects nothing ("owned by <old record>; do not select") and `sedum replay` has no entry under the new record. Do not edit markers, hashes or recordings by hand. Run, once per new imprint:
+
+```
+sedum markers handover --generators ./generators --records ./provenance --from <old-record> --to <new-record> --region <file>:<name> [--region ...] [--dry-run]
+```
+
+Try `--dry-run` first. It refuses, writing nothing, unless every region is owned by `--from`, unedited, inside `--to`'s scope, and a replay is byte-identical; running it twice changes nothing. Afterwards run `sedum replay --execute` and `sedum grow --check`; both must be clean. Use `sedum adopt` only for files that carry no markers. Full guide: `docs/SPLITTING.md`.
+
+Review check: a split that leaves regions owned by the old record, or hand-edited markers, is flagged.
+
 ## Review before generating
 
 Review a record before any generation or regeneration, so that its faults cost a review and not a model run. A reviewer reads the records and never runs `sedum`. The checks above (collaborators, type-level steps, imports owned once, one function per imprint, and the size of a unit) are the reviewer's Sedum-specific checks.

@@ -210,6 +210,10 @@ re-rendering any migrated region from its recording produces text equal to its
 `body` (zero regions changed), on provisio-backend-ts and on this repository.
 A second migration is a no-op.
 
+## Handing a region to another record
+
+A region's identity is its action and selecting kwargs, not its record, so the owner can change without the region changing. `sedum markers handover --from <old> --to <new> --region <file>:<name>` rewrites the marker's `record` and `gen` (the new record's gen_hash) through the same marker code `grow` uses, and moves the region's entry and invocation from the old record's recording to the new one's. The body, `kwargs` and `pkg` hashes are untouched, so the region's text is byte-identical. It refuses, writing nothing, unless every region is owned by `--from`, unedited, inside the scope of `--to`, and an in-memory replay of both recordings reproduces the tree. A region `--to` owns already is left. Use it when a record is split into imprints; see `docs/SPLITTING.md`.
+
 ## Conformance
 
 `conformance/markers/cases.json` gains v2 cases: parse, emit and round-trip of a
