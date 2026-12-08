@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+
+- **`sedum markers handover` now works on indented regions.** Handing over a region whose marker line is indented (a Java method inside a class, for example) cut the indentation's length off the end of the previous line, so the handover's replay check refused it. The opening marker line is now replaced from the region's own start, so the indentation is kept and the line before it is untouched. Regions at column 0 were never affected.
+
 ## 0.15.0
 
 - **`sedum markers handover`** moves region ownership from one record to another after a record is split into per-function imprints, with no model call: it rewrites each named region's marker and moves its recording entry, refuses everything unless a replay of the result is byte-identical, and is a no-op when run twice (livecodelife/sedum#70). Run `sedum markers handover --generators G --records R --from OLD --to NEW --region <file>:<name>...` once per new imprint; use it for grown code (adopt is for unmarked files). See `docs/SPLITTING.md`, the README, `MARKER_V2.md` and `OPEN_QUESTIONS.md` §16. `sedum markers --help`, `sedum markers handover --help`, `sedum adopt --help` and the selection prompt now say when to use it.
