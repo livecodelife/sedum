@@ -1,0 +1,66 @@
+id: prov-2026-4f1aedd1
+version: 6
+content_hash: sha256:0657ce1e97e09c5e9970f3cce9b516b16652ee7c15d9f996958e88df50dd8abb
+parent_hash: sha256:18ac3eb33c755a4f96a49bb257ef95410ead847f3a94fe92e110e03a385454e9
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:51:06Z"
+spec_hashes:
+  - sha256:33a0190d7d52303e61ceed88961318cf4a3e4ddadf6518395560cf7b4cd48ff2
+content:
+  id: prov-2026-4f1aedd1
+  title: 'go: internal/pipeline/handover.go, moveRecordingEntry'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The moveRecordingEntry function moves one region's entry and invocation from the old record's recording to the new one's.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, from (a pointer to recording.Record, the old record's), dest (a pointer to recording.Record, the new record's), fromRec (a pointer to the old recording.Recording), toRec (a pointer to the new recording.Recording) and m (a handoverMove)
+    - The function returns an error
+    - 'The function adds no imports: fmt and recording come from the file''s import list'
+    - recording is github.com/livecodelife/sedum/internal/recording
+    - recording.Record has the string fields RecordID and Gen, the slices Files (of recording.File), Phases (of recording.Phase) and Regions (of recording.Region)
+    - recording.Region has the string fields Path, Action, Variant, KwargsHash and Body, and the maps ID and Kwargs from string to any
+    - recording.Phase has the string field Name and the slice Invocations of recording.Invocation
+    - recording.Invocation has the string field Action and the map Kwargs from string to any
+    - recording.File has the string fields Path and Package
+    - recording.Recording has the map Packages from string to recording.Package
+    - The key of the region is recording.RegionKey, which receives a path, an action and a variant as strings and an id map from string to any, and returns a string
+    - The key for the move is taken from the move's path and the marker's Action, Variant and Kwargs
+    - The entry is the first of the old record's Regions whose key, taken from its Path, Action, Variant and ID, equals that key
+    - An invocation produces the region when its Action equals the entry's Action and kwargsCover holds for its Kwargs and the entry's Kwargs
+    - kwargsCover is defined in package pipeline, receives the invocation's kwargs and then the entry's kwargs, both maps from string to any, and returns a bool
+    - Every invocation of every phase of the old record is considered
+    - When more than one invocation produces the region it returns an error
+    - That error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, more than one invocation in the recording of, a space, the old RecordID, a space and produces it
+    - When no invocation produces the region it returns an error
+    - That error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and has no invocation that produces it
+    - The matched invocation is removed from its phase of the old record, keeping the order of the others
+    - The entry is removed from the old record's Regions, keeping the order of the others
+    - When the new record has no Phases, a phase whose Name is recording.DefaultPhase is added first
+    - The invocation is appended to the Invocations of the new record's first phase
+    - The entry is appended to the new record's Regions
+    - When the new record's Files has no entry with the move's path, each of the old record's Files entries with that path is appended to it
+    - When a file entry is copied, the package it names is looked up by the entry's Package in the old recording's Packages map
+    - When that package is found, it is stored in the new recording's Packages map under the same name
+    - When a refusal is returned, neither record has been changed
+    - When no entry has that key it returns an error
+    - That error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and has no entry for it
+    - recording.DefaultPhase, from the recording package, is a string constant whose value is default
+    - recording.Package has the field Extensions, a slice of strings
+    - When the entry's KwargsHash differs from the marker's KwargsHash, both strings, it returns an error
+    - The KwargsHash mismatch error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and holds different hashes than the marker
+    - When the entry's Body differs from the region's BodyHash, both strings, it returns an error
+    - The Body mismatch error's text is region, a space, the move's path, a colon, the move's name, a colon, a space, the recording of, a space, the old RecordID, a space and holds different hashes than the marker
+    - The move m is a handoverMove, defined in package pipeline; the function reads its path, region and name fields
+    - The marker is the Marker of the move's region, an inject.Marker; the function reads its Action, Variant, Kwargs and KwargsHash
+    - The region's BodyHash is read from the move's region, an inject.Region
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

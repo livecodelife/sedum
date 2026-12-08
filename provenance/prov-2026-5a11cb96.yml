@@ -2,8 +2,8 @@ id: prov-2026-5a11cb96
 title: 'go: internal/cli/markers_handover.go, newMarkersHandoverCommand'
 type: imprint
 status: open
-version: 9
-reason: State what each flag takes so the help is right for outside users
+version: 11
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The newMarkersHandoverCommand function builds the markers handover command.

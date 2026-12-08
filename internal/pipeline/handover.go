@@ -199,27 +199,26 @@ func kwargsCover(inv map[string]any, entry map[string]any) bool {
 }
 
 // /sedum:setFunction
-// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-3990a405","gen":"sha256:021bc38cb516457f1ea14ea6bb05d2d6e334809d075f6a122963e1c26e9c4b86","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"internal/pipeline/handover.go","name":"rewriteHandoverMarkers"},"kwargs":"sha256:2352ad2122594c912d9967579153381ebe699f2f7903bc96d773b53b0f57062a","body":"sha256:e784c9318a1f7f9ccb27399e2633d4e00891b507059f06407e7a6c2c8fb08585"}
-func rewriteHandoverMarkers(moves []handoverMove, newID string, newGen string) (map[string]string, error) {
+// sedum:setFunction {"v":2,"tier":"owned","record":"prov-2026-3990a405","gen":"sha256:d356dc179d725270cd966480277b7caf5f37a8cd93ce483ac7af55c35f2ed8ac","pkg":"sha256:6589611adfb6618a7920e43f951a79901428192ea95c1084fde9f222aecd9537","id":{"file":"internal/pipeline/handover.go","name":"rewriteHandoverMarkers"},"kwargs":"sha256:071cab206a7f2b72db11b83162ba665f47b4661a9d33d3f3e44a229e29cebba4","body":"sha256:f892487a6386cdd4028fdce4fe00e0759270dba731b47a34b1bc99b33253f558"}
+func rewriteHandoverMarkers(moves []handoverMove, id string, gen string) (map[string]string, error) {
 	out := make(map[string]string)
 	for i := len(moves) - 1; i >= 0; i-- {
-		mv := moves[i]
-		path := mv.path
-		text, ok := out[path]
+		move := moves[i]
+		text, ok := out[move.path]
 		if !ok {
-			text = mv.content
+			text = move.content
 		}
-		m := mv.region.Marker
-		m.Record = newID
-		m.Gen = newGen
-		opening, err := m.Open(mv.pkg.Comment())
+		marker := move.region.Marker
+		marker.Record = id
+		marker.Gen = gen
+		opening, err := marker.Open(move.pkg.Comment())
 		if err != nil {
-			return nil, fmt.Errorf("region %s %s: %w", path, mv.name, err)
+			return nil, fmt.Errorf("region %s:%s: %w", move.path, move.name, err)
 		}
-		indent, end, eol := splitOpeningLine(text, mv.region.Start)
-		lineStart := mv.region.Start - len(indent)
-		text = text[:lineStart] + indent + opening + eol + text[end+len(eol):]
-		out[path] = text
+		start := move.region.Start
+		indent, end, eol := splitOpeningLine(text, start)
+		text = text[:start] + indent + opening + eol + text[end+len(eol):]
+		out[move.path] = text
 	}
 	return out, nil
 }

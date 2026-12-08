@@ -1,0 +1,44 @@
+id: prov-2026-3f004c72
+version: 3
+content_hash: sha256:5abfd26c45775a73f8955103d35deef0f176a319932b1d6ef639504c6c2d47d3
+parent_hash: sha256:0fe4657507c34eec855c881c904a2a69790ad1e2b75675cff0dba4ab6ab11d47
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:47:58Z"
+spec_hashes:
+  - sha256:dcb67b3283f7470336003e4fa4a45b29d1d2129a908b490735146209c24f49d5
+content:
+  id: prov-2026-3f004c72
+  title: 'go: internal/pipeline/handover.go, writeHandover'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The writeHandover function writes the rewritten files and the two recordings, staging every file before replacing anything.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, the output directory string, a slice of file path strings, a map from file path string to file text string, and the old and new recording.Recording values
+    - The function returns an error
+    - 'The function adds no imports: os, path/filepath and recording come from the file''s import list'
+    - The recordings directory is .sedum/recordings under the output directory
+    - File paths are slash-separated and are converted to the platform's separator for disk access
+    - Each file is first inspected with os.Stat to obtain its permission bits
+    - Each file is staged beside the file it replaces by stageFile, defined in package pipeline
+    - stageFile receives the target path string, the new content string and the permission bits as an fs.FileMode, and returns the staged file's path string and an error
+    - The permission bits given to stageFile are the permission part of the existing file's mode
+    - A file that cannot be inspected stops the function with that error
+    - A file that cannot be staged stops the function with that error
+    - On either failure every file staged so far is removed, and nothing else changes
+    - After all files are staged, the old recording is written, then the new recording
+    - A recording is written with recording.WriteRecords, defined in github.com/livecodelife/sedum/internal/recording, which receives the directory string and a recording.Recording and returns an error
+    - When writing a recording fails, the staged files are removed and the error is returned
+    - Only after both recordings are written is each staged file renamed over its target, in order, with os.Rename
+    - When a rename fails, the staged files are removed and the error is returned
+    - When everything succeeds it returns nil
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

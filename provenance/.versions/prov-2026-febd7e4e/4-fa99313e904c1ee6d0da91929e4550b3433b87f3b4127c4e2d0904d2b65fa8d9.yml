@@ -1,0 +1,36 @@
+id: prov-2026-febd7e4e
+version: 4
+content_hash: sha256:fa99313e904c1ee6d0da91929e4550b3433b87f3b4127c4e2d0904d2b65fa8d9
+parent_hash: sha256:91d903a7c6e05eccfcf2d67196885c47247f3f3d6cbf96f51ef815bb410fde36
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:51:07Z"
+spec_hashes:
+  - sha256:33a0190d7d52303e61ceed88961318cf4a3e4ddadf6518395560cf7b4cd48ff2
+content:
+  id: prov-2026-febd7e4e
+  title: 'go: internal/pipeline/handover.go, regionNames'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The regionNames function lists the names a selector may use for a region.
+  constraints:
+    - The function is unexported
+    - The function receives an inject.Marker as its only argument
+    - The function returns a slice of strings
+    - 'The function adds no imports: inject comes from the file''s import list, as a type'
+    - inject.Marker is defined in github.com/livecodelife/sedum/internal/inject and has a Kwargs field, a map from string to any
+    - When the marker's Kwargs holds a string under the key name, that string is the first entry of the result
+    - When Kwargs also holds a non-empty string under the key receiver, the receiver, a dot and the name, joined as one string, is added after the name
+    - A receiver is added only when a string name is present
+    - When Kwargs holds a string under the key path, that string is added to the result
+    - When Kwargs holds no string name and no string path, the result is empty (nil)
+    - A value under name, receiver or path that is not a string is ignored
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

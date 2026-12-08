@@ -2,8 +2,8 @@ id: prov-2026-59ed25ea
 title: 'go: internal/pipeline/handover.go, checkHandoverMove'
 type: imprint
 status: open
-version: 3
-reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+version: 5
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The checkHandoverMove function checks that one region may be handed to the new record.

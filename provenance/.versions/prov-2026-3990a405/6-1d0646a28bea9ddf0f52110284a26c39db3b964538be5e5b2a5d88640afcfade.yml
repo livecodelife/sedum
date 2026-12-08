@@ -1,0 +1,53 @@
+id: prov-2026-3990a405
+version: 6
+content_hash: sha256:1d0646a28bea9ddf0f52110284a26c39db3b964538be5e5b2a5d88640afcfade
+parent_hash: sha256:2121fc6eb4a763b78ab777b68b795520186fe7b27cfb053fb32d866d5b5572f8
+reason: State what region.Start points at and that the opening line is replaced from it, so an indented region keeps its indentation and the previous line stays intact
+reason_kind: fix
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:42:11Z"
+spec_hashes:
+  - sha256:dcb67b3283f7470336003e4fa4a45b29d1d2129a908b490735146209c24f49d5
+content:
+  id: prov-2026-3990a405
+  title: 'go: internal/pipeline/handover.go, rewriteHandoverMarkers'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The rewriteHandoverMarkers function returns each touched file's text with the moved regions' opening markers naming the new record.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, a slice of handoverMove, the new record's id string and the new record's gen string
+    - 'The function adds no imports: fmt comes from the file''s import list'
+    - The moves arrive in file order
+    - The moves are edited from the last to the first, so the offsets of earlier regions in a file stay valid
+    - For a later edit in the same file, the text continues from the text already rewritten
+    - The new marker is a copy of the region's marker with Record set to the new id and Gen set to the new gen
+    - The opening line is located with splitOpeningLine, defined in package pipeline, which receives the file content string and the region's Start offset int
+    - splitOpeningLine returns, in order, the line's indentation string, the int offset of the end of the line's text and the line ending string
+    - The opening line is replaced by the indentation, the new opening text and the original line ending
+    - The indentation of the opening line is kept
+    - The line ending of the opening line is kept
+    - No other text of the file changes
+    - An error from Open is returned as an error whose text is region, a space, the file path, a colon, the move's name, a colon, a space and the Open error, wrapping it
+    - Only files with at least one move appear in the result
+    - The function reads the Start offset and the Marker of the move's region, an inject.Region, and sets the Record and Gen of the Marker copy
+    - The function returns a map from file path string to file text string, and an error; each key is the path field of a move
+    - The text a file starts from is the content field of the first move read for that file path, where the file path is the move's path field
+    - The new marker's opening text is the string returned by the Open method of inject.Marker, defined in github.com/livecodelife/sedum/internal/inject, which receives one genpkg.Comment value and returns a string and an error
+    - The genpkg.Comment passed to Open is obtained by calling the Comment method on the move's pkg field, a pointer to genpkg.Package, which receives no argument and returns a genpkg.Comment, imported as a type from github.com/livecodelife/sedum/internal/genpkg
+    - The package pointer itself is never passed to Open
+    - 'handoverMove, defined in package pipeline, has only unexported lower case fields: the strings path, name and content, the field pkg and the field region of type inject.Region; the function reads move.path, move.region, move.pkg, move.name and move.content, and there is no exported Path, Region, Pkg, Content or File field'
+    - The Start offset is read as move.region.Start and the Marker as move.region.Marker; region is the lower case field
+    - The Start offset of a region is the offset of the first byte of the opening marker line, before any indentation of that line
+    - splitOpeningLine reads the opening line's indentation starting at the Start offset it receives
+    - The opening line is replaced starting at the Start offset itself, not at the Start offset minus the length of the indentation
+    - Every byte before the Start offset is unchanged, so the line preceding an indented region is intact
+  affected_scope:
+    - internal/pipeline/handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

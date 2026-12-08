@@ -1,5 +1,5 @@
 {
-  "sedum_version": "0.14.0",
+  "sedum_version": "0.15.0",
   "packages": {
     "go": {
       "extensions": [
@@ -10,7 +10,7 @@
   "records": [
     {
       "record_id": "prov-2026-3990a405",
-      "gen": "sha256:021bc38cb516457f1ea14ea6bb05d2d6e334809d075f6a122963e1c26e9c4b86",
+      "gen": "sha256:d356dc179d725270cd966480277b7caf5f37a8cd93ce483ac7af55c35f2ed8ac",
       "created_at": "2026-12-02",
       "files": [
         {
@@ -30,7 +30,7 @@
             {
               "action": "setFunction",
               "kwargs": {
-                "code": "func rewriteHandoverMarkers(moves []handoverMove, newID string, newGen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmv := moves[i]\n\t\tpath := mv.path\n\t\ttext, ok := out[path]\n\t\tif !ok {\n\t\t\ttext = mv.content\n\t\t}\n\t\tm := mv.region.Marker\n\t\tm.Record = newID\n\t\tm.Gen = newGen\n\t\topening, err := m.Open(mv.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s %s: %w\", path, mv.name, err)\n\t\t}\n\t\tindent, end, eol := splitOpeningLine(text, mv.region.Start)\n\t\tlineStart := mv.region.Start - len(indent)\n\t\ttext = text[:lineStart] + indent + opening + eol + text[end+len(eol):]\n\t\tout[path] = text\n\t}\n\treturn out, nil\n}\n",
+                "code": "func rewriteHandoverMarkers(moves []handoverMove, id string, gen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmove := moves[i]\n\t\ttext, ok := out[move.path]\n\t\tif !ok {\n\t\t\ttext = move.content\n\t\t}\n\t\tmarker := move.region.Marker\n\t\tmarker.Record = id\n\t\tmarker.Gen = gen\n\t\topening, err := marker.Open(move.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s:%s: %w\", move.path, move.name, err)\n\t\t}\n\t\tstart := move.region.Start\n\t\tindent, end, eol := splitOpeningLine(text, start)\n\t\ttext = text[:start] + indent + opening + eol + text[end+len(eol):]\n\t\tout[move.path] = text\n\t}\n\treturn out, nil\n}\n",
                 "file": "internal/pipeline/handover.go",
                 "name": "rewriteHandoverMarkers"
               }
@@ -50,12 +50,12 @@
             "name": "rewriteHandoverMarkers"
           },
           "kwargs": {
-            "code": "func rewriteHandoverMarkers(moves []handoverMove, newID string, newGen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmv := moves[i]\n\t\tpath := mv.path\n\t\ttext, ok := out[path]\n\t\tif !ok {\n\t\t\ttext = mv.content\n\t\t}\n\t\tm := mv.region.Marker\n\t\tm.Record = newID\n\t\tm.Gen = newGen\n\t\topening, err := m.Open(mv.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s %s: %w\", path, mv.name, err)\n\t\t}\n\t\tindent, end, eol := splitOpeningLine(text, mv.region.Start)\n\t\tlineStart := mv.region.Start - len(indent)\n\t\ttext = text[:lineStart] + indent + opening + eol + text[end+len(eol):]\n\t\tout[path] = text\n\t}\n\treturn out, nil\n}\n",
+            "code": "func rewriteHandoverMarkers(moves []handoverMove, id string, gen string) (map[string]string, error) {\n\tout := make(map[string]string)\n\tfor i := len(moves) - 1; i \u003e= 0; i-- {\n\t\tmove := moves[i]\n\t\ttext, ok := out[move.path]\n\t\tif !ok {\n\t\t\ttext = move.content\n\t\t}\n\t\tmarker := move.region.Marker\n\t\tmarker.Record = id\n\t\tmarker.Gen = gen\n\t\topening, err := marker.Open(move.pkg.Comment())\n\t\tif err != nil {\n\t\t\treturn nil, fmt.Errorf(\"region %s:%s: %w\", move.path, move.name, err)\n\t\t}\n\t\tstart := move.region.Start\n\t\tindent, end, eol := splitOpeningLine(text, start)\n\t\ttext = text[:start] + indent + opening + eol + text[end+len(eol):]\n\t\tout[move.path] = text\n\t}\n\treturn out, nil\n}\n",
             "file": "internal/pipeline/handover.go",
             "name": "rewriteHandoverMarkers"
           },
-          "kwargs_hash": "sha256:2352ad2122594c912d9967579153381ebe699f2f7903bc96d773b53b0f57062a",
-          "body": "sha256:e784c9318a1f7f9ccb27399e2633d4e00891b507059f06407e7a6c2c8fb08585"
+          "kwargs_hash": "sha256:071cab206a7f2b72db11b83162ba665f47b4661a9d33d3f3e44a229e29cebba4",
+          "body": "sha256:f892487a6386cdd4028fdce4fe00e0759270dba731b47a34b1bc99b33253f558"
         }
       ]
     }

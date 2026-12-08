@@ -53,11 +53,49 @@ func hoRecord(id string) string {
 // records the old one is split into.
 func newHoFixture(t *testing.T) hoFixture {
 	t.Helper()
+	return newHoFixtureWith(t, filepath.Join("..", "..", "generators"))
+}
+
+// noSyntaxGenerators copies the go generator package into a fresh directory with
+// its syntax checker removed, so a file the checker would call not gofmt-clean
+// (an indented marker layout, as in a class body) can still be handed over.
+func noSyntaxGenerators(t *testing.T) string {
+	t.Helper()
+	src := filepath.Join("..", "..", "generators", "go")
+	dst := filepath.Join(t.TempDir(), "go")
+	err := filepath.Walk(src, func(p string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		if info.IsDir() {
+			return os.MkdirAll(filepath.Join(dst, rel), 0o755)
+		}
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		if rel == "sedum.yaml" {
+			if !strings.Contains(string(b), "\nsyntax: go\n") {
+				t.Fatal("the go package no longer declares a syntax checker; update this helper")
+			}
+			b = []byte(strings.Replace(string(b), "\nsyntax: go\n", "\n", 1))
+		}
+		return os.WriteFile(filepath.Join(dst, rel), b, 0o644)
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return filepath.Dir(dst)
+}
+
+func newHoFixtureWith(t *testing.T, gens string) hoFixture {
+	t.Helper()
 	root := writeFiles(t, map[string]string{
 		"pkg/x/x.go":                hoSource,
 		"records/" + hoOld + ".yml": hoRecord(hoOld),
 	})
-	f := hoFixture{root: root, gens: filepath.Join("..", "..", "generators"), recs: filepath.Join(root, "records")}
+	f := hoFixture{root: root, gens: gens, recs: filepath.Join(root, "records")}
 	out, err := exec(t, "adopt", "--generators", f.gens, "--records", f.recs, "--output", root, "pkg/x/x.go")
 	if err != nil {
 		t.Fatalf("adopt: %v\n%s", err, out)
@@ -277,4 +315,63 @@ func TestHandoverRefusesAHandEditedRegion(t *testing.T) {
 func TestHandoverNeedsItsFlags(t *testing.T) {
 	_, err := exec(t, "markers", "handover", "--generators", "g", "--records", "r", "--from", hoOld, "--to", hoFirst)
 	wantErr(t, err, "region")
+}
+
+// A region whose marker lines are indented (a member inside a class body, say)
+// keeps its indentation and leaves the line before it alone. The fixture indents
+// the marker lines of B in place, which leaves B's body, and so its hash, as it was.
+func TestHandoverKeepsAnIndentedRegionsIndentationAndThePreviousLine(t *testing.T) {
+	f := newHoFixtureWith(t, noSyntaxGenerators(t))
+	path := filepath.Join(f.root, "pkg", "x", "x.go")
+	lines := strings.Split(f.source(t), "\n")
+	var indented []string
+	inB := false
+	for _, line := range lines {
+		isMarker := strings.HasPrefix(line, "// sedum:") || strings.HasPrefix(line, "// /sedum:")
+		if strings.HasPrefix(line, "// sedum:setFunction") && strings.Contains(line, `"name":"B"`) {
+			inB = true
+			isMarker = true
+		}
+		if inB && isMarker {
+			line = "    " + line
+		}
+		if strings.HasPrefix(line, "    // /sedum:") {
+			inB = false
+		}
+		indented = append(indented, line)
+	}
+	before := strings.Join(indented, "\n")
+	if before == f.source(t) {
+		t.Fatal("the fixture did not indent any marker line")
+	}
+	if err := os.WriteFile(path, []byte(before), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	out, err := f.handover(t, hoFirst, "--region", "pkg/x/x.go:B")
+	if err != nil {
+		t.Fatalf("handover of an indented region: %v\n%s", err, out)
+	}
+	after := f.source(t)
+
+	if got := f.owner(t, "func B()"); got != hoFirst {
+		t.Errorf("B is owned by %s, want %s", got, hoFirst)
+	}
+	beforeLines, afterLines := strings.Split(before, "\n"), strings.Split(after, "\n")
+	if len(beforeLines) != len(afterLines) {
+		t.Fatalf("the line count changed from %d to %d:\n%s", len(beforeLines), len(afterLines), after)
+	}
+	changed := 0
+	for i := range beforeLines {
+		if beforeLines[i] == afterLines[i] {
+			continue
+		}
+		changed++
+		if !strings.HasPrefix(beforeLines[i], "    // sedum:") || !strings.HasPrefix(afterLines[i], "    // sedum:") || strings.HasPrefix(afterLines[i], "     ") {
+			t.Errorf("line %d changed beyond the opening marker:\n  was %q\n  now %q", i+1, beforeLines[i], afterLines[i])
+		}
+	}
+	if changed != 1 {
+		t.Errorf("%d lines changed, want only the opening marker line:\n%s", changed, after)
+	}
 }

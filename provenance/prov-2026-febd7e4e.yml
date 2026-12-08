@@ -2,8 +2,8 @@ id: prov-2026-febd7e4e
 title: 'go: internal/pipeline/handover.go, regionNames'
 type: imprint
 status: open
-version: 2
-reason: The test is a spec, not generated code; keeping it out of the scope lets grow run beside it
+version: 4
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
 created_at: "2026-12-02"
 author: calebcowen@gmail.com
 intent: The regionNames function lists the names a selector may use for a region.

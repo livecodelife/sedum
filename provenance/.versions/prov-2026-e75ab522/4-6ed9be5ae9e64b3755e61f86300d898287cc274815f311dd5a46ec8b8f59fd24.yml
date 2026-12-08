@@ -1,0 +1,47 @@
+id: prov-2026-e75ab522
+version: 4
+content_hash: sha256:6ed9be5ae9e64b3755e61f86300d898287cc274815f311dd5a46ec8b8f59fd24
+parent_hash: sha256:8ddc6c3e2418616e00b1a10be3709c92d83afd22c00b9897c9ed5836fb50de2d
+reason: Spec file internal/cli/markers_handover_test.go gained a test for indented regions; no constraint changed
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:51:07Z"
+spec_hashes:
+  - sha256:33a0190d7d52303e61ceed88961318cf4a3e4ddadf6518395560cf7b4cd48ff2
+content:
+  id: prov-2026-e75ab522
+  title: 'go: internal/cli/markers_handover.go, printHandover'
+  type: imprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The printHandover function prints a handover's report.
+  constraints:
+    - The function is unexported
+    - The function receives, in order, an io.Writer, a pointer to pipeline.HandoverReport and a bool that is true for a dry run
+    - The function returns an error, which is always nil
+    - 'The function adds no imports: fmt, io and pipeline come from the file''s import list, as values'
+    - The verb is handed over
+    - With the dry-run bool the verb is would hand over
+    - 'With the dry-run bool it first prints the line dry run: nothing is written'
+    - It prints one line for each Moved note
+    - A Moved line is the verb, a space, the note's Path, a colon, the note's Name, two spaces and the label
+    - It prints one line for each Unchanged note
+    - An Unchanged line is the word left, a space, the Path, a colon, the Name, two spaces, the label, a colon, a space and the note's Why
+    - The label is what label, defined in package cli, returns
+    - label receives an action string and a variant string and returns a string
+    - The label is taken for the note's Action and Variant
+    - The Moved lines are printed before the Unchanged lines
+    - Each group is printed in report order
+    - It ends with a totals line
+    - The totals line is the count of Moved, a space, the word regions, a space and the verb
+    - The totals line then has a comma, a space, the count of Unchanged and the words already owned
+    - The totals line then has a comma, a space, the count of Files and the word files
+    - The totals line then has a comma, a space, the count of Recordings and the word recordings
+    - Every line ends with a newline
+  affected_scope:
+    - internal/cli/markers_handover.go
+  implements: prov-2026-5ae449c1
+  implements_version: 3
+  associated_specs:
+    - path: internal/cli/markers_handover_test.go
+  tags:
+    - marker-v2

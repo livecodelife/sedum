@@ -1,0 +1,27 @@
+id: prov-2026-e19f025c
+version: 2
+content_hash: sha256:2a2e8fc31b3c5d10f35eaf47e04a36ad8dc82e95661e063a06f8d69b38c6e044
+parent_hash: sha256:0bfa497a9b79269da173d7f22c50bde9d562c231e496c03859b64db5e3b7ec4c
+reason: version_test.go now asserts the 0.15.1 release; e19f025c shipped as 0.15.0
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:53:23Z"
+spec_hashes:
+  - sha256:69b9136807f21e7ea49eb677b81628b6c543eee3921982a30f7666546a335f4a
+content:
+  id: prov-2026-e19f025c
+  title: 'Version 0.15.0: sedum markers handover'
+  type: blueprint
+  created_at: "2026-12-02"
+  author: calebcowen@gmail.com
+  intent: The version constant in internal/recording/version.go becomes 0.15.0, and the CHANGELOG heading "Unreleased" is renamed to "## 0.15.0" without leaving a new empty Unreleased section. The 0.15.0 entry mentions `sedum markers handover`.
+  constraints:
+    - The version constant in internal/recording/version.go is the string "0.15.0" exactly.
+    - CHANGELOG.md has a "## 0.15.0" heading placed above the "## 0.14.0" heading.
+    - CHANGELOG.md has no "## Unreleased" heading.
+    - The 0.15.0 entry in CHANGELOG.md mentions `sedum markers handover`.
+  affected_scope:
+    - internal/recording/version.go
+    - CHANGELOG.md
+    - internal/recording/version_test.go
+  associated_specs:
+    - path: internal/recording/version_test.go
