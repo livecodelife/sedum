@@ -1,0 +1,28 @@
+id: prov-2026-27c6b8b1
+version: 1
+content_hash: sha256:3218eed5f04c86e0c7c555ec5c2ca5e139bda214833ca5ee11b95e8dde4e97b8
+parent_hash: ""
+reason: ""
+author: calebcowen@gmail.com
+created_at: "2026-12-08T19:53:57Z"
+spec_hashes:
+  - sha256:69b9136807f21e7ea49eb677b81628b6c543eee3921982a30f7666546a335f4a
+content:
+  id: prov-2026-27c6b8b1
+  title: 'Version 0.15.1: sedum markers handover keeps indented regions intact'
+  type: blueprint
+  created_at: "2026-12-08"
+  author: calebcowen@gmail.com
+  intent: The version constant in internal/recording/version.go becomes 0.15.1, and CHANGELOG.md gains a "## 0.15.1" heading above the "## 0.15.0" heading. The 0.15.1 entry says that `sedum markers handover` now keeps the indentation of an indented region and leaves the preceding line intact.
+  constraints:
+    - The version constant in internal/recording/version.go is the string "0.15.1" exactly.
+    - CHANGELOG.md has a "## 0.15.1" heading placed above the "## 0.15.0" heading.
+    - CHANGELOG.md has no "## Unreleased" heading.
+    - The 0.15.1 entry in CHANGELOG.md mentions `sedum markers handover`.
+    - The 0.15.1 entry in CHANGELOG.md mentions indented regions.
+  affected_scope:
+    - internal/recording/version.go
+    - CHANGELOG.md
+    - internal/recording/version_test.go
+  associated_specs:
+    - path: internal/recording/version_test.go
